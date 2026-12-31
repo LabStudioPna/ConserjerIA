@@ -35,12 +35,12 @@
     track.setAttribute('aria-label', 'Módulos de ConserjerIA');
 
     const tabs = [
-      { view: 'inbox', label: '📥 Bandeja IA' },
-      { view: 'rack', label: '🛏️ Rack' },
-      { view: 'reservas', label: '📋 Reservas' },
-      { view: 'ciclo', label: '✨ Ciclo Huésped' },
-      { view: 'cerebro', label: '🧠 Cerebro Hotel' },
-      { view: 'metricas', label: '📊 Tablero OTA' }
+      { view: 'inbox', icon: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 13V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7" fill="currentColor" fill-opacity="0.12"/><path d="M4 13h4.5l1.5 2.5h4L15.5 13H20v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>', label: 'Bandeja IA' },
+      { view: 'rack', icon: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 7v11M21 18v-5a3 3 0 0 0-3-3H3M3 14h18"/><circle cx="7.5" cy="10" r="1.6" fill="currentColor" fill-opacity="0.22"/></svg>', label: 'Rack' },
+      { view: 'reservas', icon: '<svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="currentColor" fill-opacity="0.12"/><path d="M8 2v4M16 2v4M3 9h18M9 14l2 2 4-4"/></svg>', label: 'Reservas' },
+      { view: 'ciclo', icon: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="currentColor" fill-opacity="0.16"/></svg>', label: 'Ciclo Huésped' },
+      { view: 'cerebro', icon: '<svg class="ui-ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>', label: 'Cerebro Hotel' },
+      { view: 'metricas', icon: '<svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="11" y="8" width="3" height="12" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="16" y="4" width="3" height="16" rx="1" fill="currentColor" fill-opacity="0.24"/></svg>', label: 'Tablero OTA' }
     ];
 
     tabs.forEach((t, idx) => {
@@ -48,7 +48,7 @@
       b.type = 'button';
       b.className = 'lab-scroll-tab' + (idx === 0 ? ' active' : '');
       b.dataset.view = t.view;
-      b.textContent = t.label;
+      b.innerHTML = `${t.icon}<span>${t.label}</span>`;
       b.addEventListener('click', () => {
         const sideBtn = sideNav.querySelector(`[data-view="${t.view}"]`);
         if (sideBtn) sideBtn.click();

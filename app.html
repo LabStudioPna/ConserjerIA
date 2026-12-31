@@ -64,7 +64,7 @@
       </button>
 
       <a href="hotel-demo.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm hide-sm">Ver Micro-Web ↗</a>
-      <button type="button" id="appThemeBtn" class="btn btn-ghost btn-sm" aria-label="Modo Recepción Nocturna">🌙</button>
+      <button type="button" id="appThemeBtn" class="btn btn-ghost btn-sm" aria-label="Modo Recepción Nocturna"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.18"/></svg></button>
       <button type="button" data-open-plans class="btn btn-brass btn-sm hide-sm">Planes USD 39</button>
     </div>
   </header>
@@ -73,25 +73,25 @@
     <aside class="app-sidebar">
       <nav class="side-nav" aria-label="Módulos de ConserjerIA">
         <button type="button" class="side-btn active" data-view="inbox">
-          <span class="side-btn-left">📥 Bandeja Omnicanal</span>
+          <span class="side-btn-left"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 13V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7" fill="currentColor" fill-opacity="0.12"/><path d="M4 13h4.5l1.5 2.5h4L15.5 13H20v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg> Bandeja Omnicanal</span>
           <span class="side-count" id="navInboxCount">3</span>
         </button>
         <button type="button" class="side-btn" data-view="rack">
-          <span class="side-btn-left">🛏️ Rack Habitaciones</span>
+          <span class="side-btn-left"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 7v11M21 18v-5a3 3 0 0 0-3-3H3M3 14h18" /><circle cx="7.5" cy="10" r="1.6" fill="currentColor" fill-opacity="0.22"/></svg> Rack Habitaciones</span>
           <span class="side-count" id="navRackCount">8</span>
         </button>
         <button type="button" class="side-btn" data-view="reservas">
-          <span class="side-btn-left">📋 Reservas &amp; Señas</span>
+          <span class="side-btn-left"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" fill="currentColor" fill-opacity="0.12"/><path d="M8 2v4M16 2v4M3 9h18M9 14l2 2 4-4"/></svg> Reservas &amp; Señas</span>
           <span class="side-count" id="navResCount">5</span>
         </button>
         <button type="button" class="side-btn" data-view="ciclo">
-          <span class="side-btn-left">✨ Ciclo Huésped</span>
+          <span class="side-btn-left"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" fill="currentColor" fill-opacity="0.16"/><path d="M19 3v3M20.5 4.5h-3M5 18v2M6 19H4"/></svg> Ciclo Huésped</span>
         </button>
         <button type="button" class="side-btn" data-view="cerebro">
-          <span class="side-btn-left">🧠 Cerebro del Hotel</span>
+          <span class="side-btn-left"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg> Cerebro del Hotel</span>
         </button>
         <button type="button" class="side-btn" data-view="metricas">
-          <span class="side-btn-left">📊 Tablero &amp; Ahorro</span>
+          <span class="side-btn-left"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="11" y="8" width="3" height="12" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="16" y="4" width="3" height="16" rx="1" fill="currentColor" fill-opacity="0.24"/></svg> Tablero &amp; Ahorro</span>
         </button>
       </nav>
 
@@ -107,9 +107,12 @@
 
     <main class="app-main">
       <button type="button" id="installPwaBtn" data-install-pwa class="lab-pwa-body-bar">
-        <span class="lab-pwa-body-info">
-          <strong>📲 Instalá ConserjerIA como App</strong>
-          <small>Usala en pantalla completa y sin internet en celular, iPad o PC</small>
+        <span style="display:inline-flex;align-items:center;gap:11px;min-width:0;">
+          <span class="ui-ico-badge brass"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.18"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg></span>
+          <span class="lab-pwa-body-info">
+            <strong>Instalá ConserjerIA como App</strong>
+            <small>Usala en pantalla completa y sin internet en celular, iPad o PC</small>
+          </span>
         </span>
         <span class="lab-pwa-body-cta">Instalar</span>
       </button>
@@ -129,10 +132,10 @@
 
         <div class="filter-row" id="inboxFilters">
           <button type="button" class="chip active" data-ch="all">Todos los canales</button>
-          <button type="button" class="chip" data-ch="whatsapp">💬 WhatsApp</button>
-          <button type="button" class="chip" data-ch="email">✉️ Email</button>
-          <button type="button" class="chip" data-ch="instagram">📸 Instagram DM</button>
-          <button type="button" class="chip" data-ch="escalated">⚠️ Escalados a Humano</button>
+          <button type="button" class="chip" data-ch="whatsapp"><svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5z" fill="currentColor" fill-opacity="0.14"/></svg> WhatsApp</button>
+          <button type="button" class="chip" data-ch="email"><svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M3 7l9 6 9-6"/></svg> Email</button>
+          <button type="button" class="chip" data-ch="instagram"><svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg> Instagram DM</button>
+          <button type="button" class="chip" data-ch="escalated"><svg class="ui-ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z" fill="currentColor" fill-opacity="0.16"/><path d="M12 9v5M12 17h.01"/></svg> Escalados</button>
         </div>
 
         <div class="inbox-grid">

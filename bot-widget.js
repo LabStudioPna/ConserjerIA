@@ -55,7 +55,7 @@
       <div class="cia-head">
         <div><strong>ConserjerIA · Demo Hotel</strong><small>Responde consultas y cotiza al instante</small></div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button type="button" data-install-pwa style="background:rgba(217,173,98,0.22);border:1px solid rgba(217,173,98,0.5);color:#F7F4EE;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;">📲 App</button>
+          <button type="button" data-install-pwa style="display:inline-flex;align-items:center;gap:4px;background:rgba(217,173,98,0.22);border:1px solid rgba(217,173,98,0.5);color:#F7F4EE;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;"><svg style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m0 0-3-3m3 3 3-3"/></svg> App</button>
           <a href="https://wa.me/5493425387578?text=Hola%2C%20consulto%20por%20ConserjerIA" target="_blank" rel="noopener" style="background:#1B8755;color:#FFF;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;text-decoration:none;">WA</a>
           <button type="button" class="cia-close" aria-label="Cerrar">✕</button>
         </div>
