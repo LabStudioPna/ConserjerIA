@@ -376,7 +376,7 @@
         <div class="section-head">
           <div class="section-kicker">Sin comisiones por reserva · En pesos al dólar oficial</div>
           <h2>Planes transparentes para cada alojamiento.</h2>
-          <p>Probá ConserjerIA 5 días gratis con todos los módulos habilitados y presets precargados. Cancelás cuando querés.</p>
+          <p id="pricingDolarSub">Probá ConserjerIA 5 días gratis con todos los módulos habilitados y presets precargados. Cobro en pesos vía Mercado Pago al Dólar Oficial del día.</p>
         </div>
 
         <div class="pricing-grid">
@@ -385,6 +385,7 @@
               <span class="tag tag-pine">Ideal hotel boutique o cabañas</span>
               <h3 style="margin:12px 0 0;font-size:21px;">Plan Hotel</h3>
               <div class="plan-price">USD 39 <small>/ mes</small></div>
+              <div class="plan-ars" id="priceHotelArs" style="font-size:12.5px;color:var(--accent-pine);font-weight:700;margin-bottom:8px;">Pesos ARS al Dólar Oficial del día</div>
               <p class="plan-desc">Hasta 30 habitaciones o cabañas en una propiedad.</p>
               <ul class="check-list">
                 <li>Bandeja omnicanal IA (Mail + WhatsApp + IG DM)</li>
@@ -402,12 +403,13 @@
               <span class="tag tag-brass">Más elegido · Ahorrás USD 18</span>
               <h3 style="margin:12px 0 0;font-size:21px;">Pack Trimestral</h3>
               <div class="plan-price">USD 99 <small>/ 3 meses</small></div>
-              <p class="plan-desc">Equivale a <strong>USD 33/mes</strong> · Todo incluido sin sorpresas.</p>
+              <div class="plan-ars" id="priceTrimArs" style="font-size:12.5px;color:#E8C57B;font-weight:700;margin-bottom:8px;">Equivale a USD 33/mes · Mercado Pago ARS</div>
+              <p class="plan-desc">Todo incluido sin sorpresas ni comisiones por reserva.</p>
               <ul class="check-list">
                 <li>Todo lo del Plan Hotel sin límites de consultas</li>
                 <li>Configuración guiada de tu Base de Conocimiento</li>
                 <li>Plantillas de presupuestos Email + Vouchers PDF</li>
-                <li>Onboarding prioritario con LABStudioPna</li>
+                <li>Onboarding prioritario con LABStudio.pna</li>
                 <li>Pago en pesos vía Mercado Pago al oficial</li>
               </ul>
             </div>
@@ -419,6 +421,7 @@
               <span class="tag tag-mail">Grupos &amp; Multi-Propiedad</span>
               <h3 style="margin:12px 0 0;font-size:21px;">Cadena / Complejos</h3>
               <div class="plan-price">USD 79 <small>/ mes</small></div>
+              <div class="plan-ars" id="priceCadenaArs" style="font-size:12.5px;color:var(--accent-pine);font-weight:700;margin-bottom:8px;">Pesos ARS al Dólar Oficial del día</div>
               <p class="plan-desc">Hasta 5 hoteles, aparts o complejos de cabañas.</p>
               <ul class="check-list">
                 <li>Gestión centralizada multi-propiedad</li>
@@ -433,6 +436,77 @@
         </div>
       </div>
     </section>
+
+    <!-- Preguntas Frecuentes (FAQ) -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Preguntas frecuentes</div>
+          <h2>Todo lo que consultan los dueños de hoteles y cabañas antes de empezar.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Tengo que saber programación o contratar APIs de IA aparte?</summary>
+            <div class="faq-body">No. ConserjerIA ya viene lista para usar: cargás los datos de tu hotel en el Cerebro del Hotel en 10 minutos (habitaciones, tarifas, Alias y guía turística) y empezás a probar gratis 5 días sin tarjeta.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿ConserjerIA cobra comisión sobre las reservas que cierra?</summary>
+            <div class="faq-body">Cero comisión (0%). A diferencia de Booking o Despegar (que cobran 15% a 18% por cada estadía), vos abonás solo el abono fijo mensual o trimestral y la seña del 30% entra directo a tu Alias/CBU o Mercado Pago.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué pasa si un huésped pregunta por un evento grande o hace un reclamo?</summary>
+            <div class="faq-body">ConserjerIA detecta automáticamente grupos grandes, eventos corporativos y quejas: frena el piloto automático, avisa al huésped con amabilidad y deriva el caso a recepción/gerencia con el resumen listo.</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Funciona en celular, iPad y PC sin depender de tiendas de apps?</summary>
+            <div class="faq-body">Sí. Es una PWA instalable en 1 toque desde el navegador en Android, iPhone, iPad y PC, y funciona incluso si se corta internet temporalmente en recepción.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto & Consulta Directa (Estándar LABStudio / FiscoIA) -->
+    <section class="section section-alt" id="contacto">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-grid">
+            <div>
+              <div class="section-kicker">Hecho en Paraná, Entre Ríos · Para la hotelería argentina</div>
+              <h2 class="font-serif" style="font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:0 0 12px;">Activá tu recepción IA 24/7 hoy mismo.</h2>
+              <p style="color:var(--text-secondary);font-size:15px;margin:0 0 22px;">
+                5 días gratis sin tarjeta. Si querés que te configuremos el hotel, las habitaciones o la conexión a tu casilla <code>reservas@</code>, WhatsApp e Instagram, escribinos directo.
+              </p>
+              <div class="direct-stack">
+                <a class="direct-row" href="https://wa.me/5493425387578?text=Hola%2C%20consulto%20por%20ConserjerIA%20para%20mi%20hotel" target="_blank" rel="noopener">
+                  <div><small>WhatsApp directo LABStudio</small><strong>+54 9 3425 387578</strong></div>
+                  <span style="color:var(--accent-pine);font-weight:800;font-size:13px;">Escribir →</span>
+                </a>
+                <a class="direct-row" href="mailto:labstudio.pna@gmail.com?subject=Consulta%20ConserjerIA">
+                  <div><small>Correo electrónico</small><strong>labstudio.pna@gmail.com</strong></div>
+                  <span style="color:var(--accent-pine);font-weight:800;font-size:13px;">Enviar →</span>
+                </a>
+              </div>
+            </div>
+
+            <form class="contact-form" id="conserjeContactForm" action="https://formspree.io/f/mkoldzba" method="POST">
+              <input type="hidden" name="_subject" value="Nueva consulta desde ConserjerIA" />
+              <input type="hidden" name="producto" value="ConserjerIA" />
+              <h3 style="margin:0 0 4px;font-size:18px;">Consultanos para tu hotel o complejo</h3>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);">Te respondemos en menos de 24 hs hábiles desde Paraná.</p>
+              <label for="conNombre">Nombre y alojamiento</label>
+              <input id="conNombre" name="name" type="text" required placeholder="Ej: Laura · Hotel Termal / Cabañas..." />
+              <label for="conContact">Email o WhatsApp</label>
+              <input id="conContact" name="contact" type="text" required placeholder="reservas@tuhotel.com.ar o +54 9 ..." />
+              <label for="conMsg">¿Qué necesitás automatizar?</label>
+              <textarea id="conMsg" name="message" required placeholder="Cantidad de habitaciones/cabañas y si querés conectar Mail, WhatsApp e Instagram..."></textarea>
+              <button type="submit" class="btn btn-primary" style="width:100%;" id="conSubmitBtn">Enviar consulta →</button>
+              <div class="contact-status" id="conFormStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -443,35 +517,34 @@
             <img src="icon.svg" alt="ConserjerIA" />
             <span>Conserjer<em>IA</em></span>
           </div>
-          <p style="font-size:14px;color:var(--text-on-ink-muted);max-width:320px;margin:0;">
-            Recepción IA omnicanal y motor de reservas directas desarrollado por <strong>LABStudioPna</strong> (Paraná, Entre Ríos, Argentina).
+          <p style="font-size:14px;color:var(--text-on-ink-muted);max-width:310px;margin:0;line-height:1.6;">
+            Recepción IA omnicanal (Email, WhatsApp e Instagram DM), rack de habitaciones y micro-web de reserva directa sin comisiones OTA — por <strong>LABStudio.pna</strong>.
           </p>
         </div>
         <div class="footer-col">
           <h4>Producto</h4>
-          <a href="app.html">App Recepción IA</a>
-          <a href="#" data-install-pwa>📲 Instalar App (PWA)</a>
-          <a href="hotel-demo.html">Micro-Web Hotel Demo</a>
-          <a href="guia-completa.html">Guía completa</a>
+          <a href="app.html">Abrir Aplicación PWA</a>
+          <a href="#demo">Probar Conserje IA</a>
+          <a href="hotel-demo.html">Demo Micro-Web Hotel</a>
           <a href="#precios">Planes y precios</a>
         </div>
         <div class="footer-col">
-          <h4>Ecosistema LABStudio</h4>
-          <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">Portal LABStudioPna</a>
-          <a href="https://labstudiopna.github.io/ComercioIA/" target="_blank" rel="noopener">ComercioIA</a>
-          <a href="https://labstudiopna.github.io/CampoIA/" target="_blank" rel="noopener">CampoIA</a>
-          <a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener">ConstructorIA</a>
+          <h4>Recursos</h4>
+          <a href="guia-completa.html">Guía Completa</a>
+          <a href="terminos.html">Términos y Privacidad</a>
+          <a href="#" data-install-pwa>📲 Instalar como App</a>
+          <a href="llms.txt">Documentación IA</a>
         </div>
         <div class="footer-col">
-          <h4>Legal &amp; Contacto</h4>
-          <a href="terminos.html">Términos y privacidad</a>
-          <a href="mailto:labstudiopna@gmail.com">labstudiopna@gmail.com</a>
-          <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">Paraná · Entre Ríos</a>
+          <h4>Contacto</h4>
+          <a href="https://wa.me/5493425387578?text=Hola%2C%20consulto%20por%20ConserjerIA" target="_blank" rel="noopener">WhatsApp +54 9 3425 387578</a>
+          <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a>
+          <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 ConserjerIA · Un SaaS de LABStudioPna.</span>
-        <span>PWA Offline-First · 0% comisiones por reserva.</span>
+        <span>© 2026 ConserjerIA · Todos los derechos reservados.</span>
+        <span>Desarrollado por <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener" style="color:#E8C57B;font-weight:700;">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</span>
       </div>
     </div>
   </footer>

@@ -170,10 +170,59 @@
     recalc();
   }
 
+  function initDolarArs() {
+    fetch('https://dolarapi.com/v1/dolares/oficial')
+      .then((r) => r.json())
+      .then((d) => {
+        const venta = Number(d && d.venta);
+        if (!venta || venta < 100) return;
+        const fmt = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+        const hEl = document.getElementById('priceHotelArs');
+        const tEl = document.getElementById('priceTrimArs');
+        const cEl = document.getElementById('priceCadenaArs');
+        const sub = document.getElementById('pricingDolarSub');
+        if (hEl) hEl.textContent = `≈ ${fmt(39 * venta)} ARS/mes (Dólar Oficial ${fmt(venta)})`;
+        if (tEl) tEl.textContent = `≈ ${fmt(99 * venta)} ARS total · ${fmt(33 * venta)}/mes`;
+        if (cEl) cEl.textContent = `≈ ${fmt(79 * venta)} ARS/mes (hasta 5 propiedades)`;
+        if (sub) sub.textContent = `Probá ConserjerIA 5 días gratis sin tarjeta. Hoy el Dólar Oficial venta está en ${fmt(venta)} — cobro automático en pesos vía Mercado Pago.`;
+      })
+      .catch(() => {});
+  }
+
+  function initContactForm() {
+    const f = document.getElementById('conserjeContactForm');
+    if (!f) return;
+    const st = document.getElementById('conFormStatus');
+    const btn = document.getElementById('conSubmitBtn');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      st.style.color = 'var(--text-muted)';
+      st.textContent = 'Enviando consulta...';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        if (r.ok) {
+          st.style.color = 'var(--accent-pine)';
+          st.textContent = '✓ ¡Recibido! Te respondemos a la brevedad.';
+          f.reset();
+        } else {
+          throw new Error();
+        }
+      } catch (_) {
+        st.style.color = 'var(--accent-danger)';
+        st.textContent = 'No se pudo enviar. Escribinos directo por WhatsApp (+54 9 3425 387578) o a labstudio.pna@gmail.com.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNav();
     initSimulator();
     initCalculator();
+    initDolarArs();
+    initContactForm();
   });
 })();
