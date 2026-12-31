@@ -2,7 +2,7 @@
    ConserjerIA — Offline-First Service Worker (Network-First + Offline Cache)
    ========================================================================== */
 
-const CACHE_NAME = 'conserjeria-v6';
+const CACHE_NAME = 'conserjeria-v7';
 const CORE_ASSETS = [
   './',
   './index.html',

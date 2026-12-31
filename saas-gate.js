@@ -132,7 +132,7 @@
       bar.id = 'labTrialBar';
       bar.className = 'lab-trial-bar';
       bar.innerHTML = `
-        <span>✨ <strong>Prueba ConserjerIA</strong> · 5 días gratis</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/></svg><span><strong>Prueba ConserjerIA</strong> · 5 días gratis</span></span>
         <button type="button" id="labTrialUpgrade">Ver planes</button>
       `;
       document.body.appendChild(bar);
