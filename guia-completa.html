@@ -3,75 +3,666 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guía Completa — ConserjerIA | Poné tu hotel en piloto automático en 5 días</title>
-  <meta name="description" content="Guía interactiva paso a paso para implementar ConserjerIA en tu hotel boutique, apart o complejo de cabañas." />
-  <link rel="icon" href="favicon.ico" />
+  <title>Guía Completa y Roadmap — ConserjerIA | Recepción Hotelera IA 24/7</title>
+  <meta name="description" content="Guía completa paso a paso, roadmap interactivo de 5 días, consultas listas para probar, preguntas frecuentes y glosario hotelero de ConserjerIA por LABStudio.pna." />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1E4D3B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="tokens.css" />
   <script src="tracker.js" defer></script>
   <style>
-    .guide-wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 72px; }
-    .guide-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
-    .guide-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 18px; box-shadow: var(--shadow-xs); }
-    .guide-card h2 { font-family: var(--font-serif); font-size: 28px; margin: 0 0 10px; font-weight: 400; }
-    .guide-card p, .guide-card li { font-size: 14.5px; color: var(--text-secondary); line-height: 1.62; }
-    .prompt-chip { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; background: var(--bg-canvas); border: 1px solid var(--border-subtle); margin-top: 8px; font-size: 13.5px; }
-    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px; cursor: pointer; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary); line-height: 1.65; }
+    a { color: var(--accent-pine); }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(251, 249, 244, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 20px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; color: var(--text-primary); flex-shrink: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand em { font-style: normal; color: var(--accent-pine); }
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 600; }
+    .top-links a { color: var(--text-secondary); text-decoration: none; }
+    .top-links a:hover { color: var(--accent-pine); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #163B2D 0%, #1E4D3B 55%, #274C3E 100%);
+      color: #F8F6F0;
+      padding: 52px 20px 46px;
+      border-bottom: 3px solid var(--accent-brass);
+    }
+    .hero-inner { max-width: 920px; margin: 0 auto; text-align: center; }
+    .hero-eyebrow {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; color: #E8C57B;
+      background: rgba(232, 197, 123, 0.14); border: 1px solid rgba(232, 197, 123, 0.32);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; margin: 0 0 14px; color: #FFFFFF; }
+    .hero p { font-size: 16px; color: rgba(248, 246, 240, 0.86); max-width: 680px; margin: 0 auto 24px; }
+    .search-wrap { position: relative; max-width: 560px; margin: 0 auto 22px; }
+    .search-ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #64748B; display: inline-flex; }
+    .search-input {
+      width: 100%; height: 48px; padding: 0 16px 0 44px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: #FFFFFF; color: #1A2420;
+      font-size: 14.5px; font-family: inherit; box-shadow: 0 10px 28px rgba(0,0,0,.18);
+    }
+    .search-input:focus { outline: 2px solid #E8C57B; outline-offset: 1px; }
+    .hero-ctas { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-hero-gold {
+      background: #C69249; color: #FFFFFF; border: none; border-radius: 10px;
+      padding: 11px 18px; font-size: 13.5px; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    }
+    .btn-hero-gold:hover { background: #B5823B; }
+    .btn-hero-ghost {
+      background: rgba(255,255,255,.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,.26);
+      border-radius: 10px; padding: 11px 16px; font-size: 13.5px; font-weight: 600;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-family: inherit;
+    }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,.2); }
+
+    /* Two-column FiscoIA Layout */
+    .layout {
+      max-width: 1180px; margin: 0 auto; padding: 34px 20px 64px;
+      display: grid; grid-template-columns: 265px minmax(0, 1fr); gap: 28px; align-items: start;
+    }
+    .sidebar {
+      position: sticky; top: 82px;
+      background: var(--bg-surface); border: 1px solid var(--border-default);
+      border-radius: 16px; padding: 18px; box-shadow: var(--shadow-xs);
+    }
+    .sidebar-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--text-muted); margin-bottom: 10px; }
+    .toc-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+    .toc-list a {
+      display: block; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      color: var(--text-secondary); text-decoration: none; transition: background .15s, color .15s;
+    }
+    .toc-list a:hover { background: var(--accent-pine-soft); color: var(--accent-pine); }
+    .sidebar-progress { padding-top: 14px; border-top: 1px solid var(--border-subtle); font-size: 13px; }
+    .prog-track { height: 8px; background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-pine), var(--accent-brass)); transition: width .25s ease; }
+
+    /* Content Sections */
+    .content { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+    .guide-sec {
+      background: var(--bg-surface); border: 1px solid var(--border-default);
+      border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-xs);
+      scroll-margin-top: 82px;
+    }
+    .sec-kicker { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent-brass); margin-bottom: 6px; }
+    .guide-sec h2 {
+      font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.15; margin: 0 0 12px; color: var(--text-primary);
+      display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+    }
+    .guide-sec h3 { font-size: 16px; font-weight: 700; margin: 16px 0 8px; color: var(--text-primary); display: flex; align-items: center; gap: 7px; }
+    .guide-sec p { font-size: 14.5px; color: var(--text-secondary); margin: 0 0 12px; }
+    .guide-sec ul, .guide-sec ol { font-size: 14.5px; color: var(--text-secondary); margin: 0 0 14px; padding-left: 20px; }
+    .guide-sec li { margin-bottom: 6px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+    .mini-card {
+      background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 16px;
+    }
+    .mini-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .mini-card p { margin: 0; font-size: 13.5px; }
+
+    .callout {
+      padding: 14px 16px; border-radius: 12px; font-size: 13.8px; margin: 14px 0;
+      border-left: 3.5px solid var(--accent-pine); background: var(--accent-pine-soft); color: var(--text-primary);
+    }
+    .callout-gold { border-left-color: var(--accent-brass); background: rgba(198, 146, 73, 0.10); }
+
+    /* Roadmap Days */
+    .day-card {
+      border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px 18px;
+      background: var(--bg-canvas); margin-bottom: 12px;
+    }
+    .day-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .day-badge {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      background: var(--accent-pine); color: #FFF; padding: 3px 10px; border-radius: 999px;
+    }
+    .task-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+    .task-item label { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-primary); cursor: pointer; }
+    .task-item input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--accent-pine); flex-shrink: 0; }
+    .task-item.done span { text-decoration: line-through; opacity: .65; }
+
+    /* Prompts */
+    .prompt-card {
+      border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px 16px;
+      background: var(--bg-canvas); display: flex; flex-direction: column; gap: 8px;
+    }
+    .prompt-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prompt-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; padding: 3px 9px; border-radius: 999px; background: var(--accent-pine-soft); color: var(--accent-pine); }
+    .prompt-text { font-family: var(--font-mono); font-size: 12.8px; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; margin: 0; }
+
+    /* FAQ Details */
+    details.faq-item {
+      border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 16px;
+      background: var(--bg-canvas); margin-bottom: 10px;
+    }
+    details.faq-item summary { font-weight: 700; font-size: 14.5px; cursor: pointer; color: var(--text-primary); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    details.faq-item summary::after { content: '+'; font-size: 18px; color: var(--accent-pine); font-weight: 700; }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p { margin: 10px 0 2px; font-size: 14px; }
+
+    /* Plans Table */
+    .plans-table { width: 100%; border-collapse: collapse; font-size: 13.8px; margin: 12px 0; }
+    .plans-table th, .plans-table td { text-align: left; padding: 10px 12px; border: 1px solid var(--border-subtle); }
+    .plans-table th { background: var(--bg-canvas); font-weight: 700; color: var(--text-primary); }
+
+    /* Footer */
+    footer.guide-footer {
+      border-top: 1px solid var(--border-default); padding: 32px 20px 48px;
+      text-align: center; font-size: 13px; color: var(--text-muted); background: var(--bg-surface);
+    }
+    .footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: underline; font-weight: 600; }
+    .hidden-search { display: none !important; }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; padding-top: 22px; }
+      .sidebar { position: static; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .top-links { display: none; }
+      .guide-sec { padding: 20px 18px; }
+    }
+    @media print {
+      .topbar, .sidebar, .hero-ctas, .search-wrap, .no-print { display: none !important; }
+      .layout { grid-template-columns: 1fr; }
+      .guide-sec { break-inside: avoid; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="guide-wrap">
-    <div class="guide-top">
-      <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
-        <img src="icon.svg" alt="" style="width:32px;height:32px;border-radius:8px;" /> ConserjerIA · Guía Completa
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="icon.svg" alt="ConserjerIA" />
+        <span>Conserjer<em>IA</em></span>
       </a>
-      <div style="display:flex;gap:8px;">
-        <a href="hotel-demo.html" class="btn btn-outline btn-sm">Ver Micro-Web</a>
+      <nav class="top-links" aria-label="Navegación de ayuda">
+        <a href="#empezar">Empezar</a>
+        <a href="#roadmap">Roadmap 5 días</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#microweb-pwa">Micro-Web &amp; App</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#problemas">FAQ</a>
+      </nav>
+      <div class="top-actions">
+        <a href="hotel-demo.html" class="btn btn-outline btn-sm">Micro-Web</a>
         <a href="app.html" class="btn btn-primary btn-sm">Abrir App →</a>
       </div>
     </div>
+  </header>
 
-    <div style="margin-bottom:26px;">
-      <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-brass);margin-bottom:8px;">Onboarding en 5 pasos</div>
-      <h1 class="font-serif" style="font-size:clamp(34px,4.5vw,52px);margin:0 0 10px;line-height:1.06;">Cómo poner tu recepción hotelera en piloto automático 24/7.</h1>
-      <p style="color:var(--text-secondary);font-size:16px;margin:0;">Checklist interactivo para hoteles boutique, complejos termales y cabañas de Argentina.</p>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Centro de Ayuda Oficial · ConserjerIA</span>
+      <h1>Guía Completa y Roadmap para Dominar ConserjerIA desde Cero</h1>
+      <p>Paso a paso pensado para hoteles boutique, complejos termales, apart hoteles y cabañas en Argentina. Poné tu recepción omnicanal (Mail, WhatsApp e Instagram) en piloto automático sin comisiones OTA.</p>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">
+          <svg style="width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="currentColor" fill-opacity="0.14"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </span>
+        <input id="help-search" class="search-input" type="search" placeholder="Buscá en la guía: rack, seña, WhatsApp, Instagram, Factura A, Booking, PWA..." oninput="filtrarGuia(this.value)" />
+      </div>
+      <div class="hero-ctas">
+        <a href="#roadmap" class="btn-hero-gold">
+          <svg aria-hidden="true" style="width:16px;height:16px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5" fill="currentColor" fill-opacity="0.24"/><circle cx="19" cy="18" r="2.5" fill="currentColor" fill-opacity="0.24"/><path d="M7.5 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7.5"/></svg>
+          Empezar Roadmap de 5 días
+        </a>
+        <button type="button" class="btn-hero-ghost" onclick="window.print()">
+          <svg aria-hidden="true" style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.16"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Descargar guía en PDF
+        </button>
+        <a href="https://wa.me/5493425387578?text=Hola%2C%20tengo%20una%20consulta%20sobre%20ConserjerIA" target="_blank" rel="noopener" class="btn-hero-ghost">
+          <svg aria-hidden="true" style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.18"/></svg>
+          Soporte WhatsApp
+        </a>
+      </div>
     </div>
+  </section>
 
-    <section class="guide-card">
-      <h2>1. Configurá el Cerebro del Hotel (10 minutos)</h2>
-      <p>Entrá en <strong>App → Cerebro del Hotel</strong> y completá una sola vez los datos de tu propiedad. Esa información alimenta simultáneamente a WhatsApp, Instagram DM, Email y tu Micro-Web de reserva directa:</p>
-      <ul>
-        <li>Nombre, dirección, horarios de check-in/out y clave Wi-Fi para huéspedes.</li>
-        <li>Alias / CBU y % de seña (recomendado 30% en Argentina).</li>
-        <li>Categorías de habitaciones con <strong>Tarifa Directa</strong> y <strong>Tarifa Booking/OTA</strong> para que la IA muestre el ahorro exacto al huésped.</li>
-        <li>Guía turística local (ej. distancia a Termas, parques acuáticos y restaurantes recomendados).</li>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Índice de la guía">
+      <div class="sidebar-title">Contenido de la Guía</div>
+      <ul class="toc-list">
+        <li><a href="#que-es">1. Qué es ConserjerIA (1 min)</a></li>
+        <li><a href="#empezar">2. Primer ingreso paso a paso</a></li>
+        <li><a href="#roadmap">3. Roadmap de 5 días</a></li>
+        <li><a href="#modulos">4. Los 6 módulos de la App</a></li>
+        <li><a href="#microweb-pwa">5. Micro-Web Directa y PWA</a></li>
+        <li><a href="#prompts">6. Consultas listas para probar</a></li>
+        <li><a href="#planes">7. Planes y Mercado Pago</a></li>
+        <li><a href="#problemas">8. Preguntas frecuentes (FAQ)</a></li>
+        <li><a href="#glosario">9. Glosario hotelero rápido</a></li>
       </ul>
-    </section>
 
-    <section class="guide-card">
-      <h2>2. Cargá tu Rack y Reglas de Temporada</h2>
-      <p>Desde <strong>Rack de Habitaciones</strong> podés bloquear reservas ya confirmadas y activar con 1 clic la regla vigente: <em>Tarifa Estándar</em>, <em>Finde Largo (+15%)</em> o <em>Promo 3×2 (-15%)</em>. Cada vez que ConserjerIA cotiza una fecha, verifica el rack en tiempo real para evitar overbooking.</p>
-    </section>
+      <div class="sidebar-progress">
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--text-primary);">
+          <span>Tu progreso</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
+        <div id="prog-count" style="font-size:12px;color:var(--text-muted);">0 de 15 pasos completados</div>
+        <button type="button" onclick="resetRoadmap()" style="margin-top:8px;background:none;border:none;color:var(--text-muted);font-size:11.5px;text-decoration:underline;cursor:pointer;padding:0;">Reiniciar checklist</button>
+      </div>
+    </aside>
 
-    <section class="guide-card">
-      <h2>3. Probá tu Conserje con Consultas Reales</h2>
-      <p>Usá el botón <strong>+ Simular consulta entrante</strong> dentro de la Bandeja Omnicanal y probá estos escenarios típicos:</p>
-      <div class="prompt-chip"><span>"Hola! Tienen lugar para 2 adultos este finde cerca de las Termas?"</span><span class="tag tag-wa">WhatsApp</span></div>
-      <div class="prompt-chip"><span>"Solicito presupuesto para 2 adultos y 2 niños por 3 noches con Factura A."</span><span class="tag tag-mail">Email</span></div>
-      <div class="prompt-chip"><span>"Aceptan perrito chiquito? Qué hermosa la pileta 😍"</span><span class="tag tag-ig">Instagram DM</span></div>
-      <div class="prompt-chip"><span>"Queremos bloquear 6 habitaciones para 14 ejecutivos."</span><span class="tag tag-amber">Escalamiento</span></div>
-    </section>
+    <main class="content">
+      <div id="search-empty" class="callout callout-gold hidden-search">
+        No encontramos coincidencias exactas. Probá con palabras más cortas como <strong>rack</strong>, <strong>seña</strong>, <strong>WhatsApp</strong>, <strong>Booking</strong>, <strong>PWA</strong> o <strong>Mercado Pago</strong>.
+      </div>
 
-    <section class="guide-card">
-      <h2>4. Checklist de Puesta en Marcha</h2>
-      <label class="check-item"><input type="checkbox" /> Cargar habitaciones, fotos y tarifas directas vs. Booking en el Cerebro.</label>
-      <label class="check-item"><input type="checkbox" /> Poner el link de la Micro-Web de Reserva Directa en la bio de Instagram y perfil de Google Maps.</label>
-      <label class="check-item"><input type="checkbox" /> Activar los mensajes de Ciclo del Huésped (confirmación, pre-check-in 48h y pedido de reseña Google).</label>
-      <label class="check-item"><input type="checkbox" /> Conectar casilla reservas@, WhatsApp Business e Instagram DM vía n8n (LABStudio VPS) para tráfico real 24/7.</label>
-    </section>
+      <!-- 1. QUÉ ES CONSERJERIA -->
+      <section id="que-es" class="guide-sec searchable-sec">
+        <div class="sec-kicker">01 · Introducción</div>
+        <h2>¿Qué es ConserjerIA? (Explicado en 1 minuto)</h2>
+        <p><strong>ConserjerIA</strong> es tu recepcionista inteligente 24/7 y motor de reservas directas desarrollado por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos). Centraliza en una sola pantalla las consultas que hoy te llegan dispersas por <strong>Email, WhatsApp e Instagram DM</strong>, consulta tu disponibilidad real en el Rack, cotiza con tu tarifa directa (más barata que Booking) y pre-bloquea la habitación con envío de Alias o link de seña.</p>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" fill="var(--accent-pine)" fill-opacity="0.16"/></svg>
+              Atiende 3 canales 24/7
+            </h3>
+            <p>Responde en segundos por Email (<code>reservas@</code>), WhatsApp Business e Instagram DM con el mismo tono amable y las mismas tarifas.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M2 18V7"/><path d="M2 14h20v4"/><path d="M22 14v-3a3 3 0 0 0-3-3h-8v6" fill="var(--accent-pine)" fill-opacity="0.16"/><circle cx="6.5" cy="10.5" r="2"/></svg>
+              Reserva directa 0% comisión
+            </h3>
+            <p>Incluye tu propia Micro-Web sincronizada con el Rack para convertir consultas en reservas directas y ahorrar el 15%–20% de Booking o Despegar.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="var(--accent-pine)" fill-opacity="0.2"/></svg>
+              Ciclo del huésped y reseñas
+            </h3>
+            <p>Automatiza confirmación, pre-check-in 48 hs antes con ubicación y Wi-Fi, guía turística local y pedido de reseña 5 estrellas en Google Maps.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>
+            <svg aria-hidden="true" style="width:15px;height:15px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.16em;margin-right:5px;" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="var(--accent-pine)" fill-opacity="0.18"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Arquitectura Privada y Sin API Keys:
+          </strong>
+          No necesitás crear cuentas en OpenAI ni Anthropic. Tus tarifas, habitaciones y pruebas se guardan localmente en tu navegador, y podés activar tu prueba gratis de 5 días en 1 clic.
+        </div>
+      </section>
+
+      <!-- 2. PRIMER INGRESO -->
+      <section id="empezar" class="guide-sec searchable-sec">
+        <div class="sec-kicker">02 · Primeros pasos</div>
+        <h2>Cómo entrar por primera vez (tarda menos de 1 minuto)</h2>
+        <ol>
+          <li>Tocá <strong>Abrir App →</strong> arriba a la derecha (o entrá directo a <a href="app.html">app.html</a>).</li>
+          <li>Iniciá sesión en 1 clic con tu cuenta de Google o probá directamente los <strong>3 hoteles de demostración</strong> precargados en el selector superior (<em>LABS Boutique Termal</em>, <em>Complejo de Cabañas</em> y <em>Apart Hotel Urbano</em>).</li>
+          <li>Revisá el <strong>Cerebro del Hotel</strong> para cargar el nombre, ubicación, habitaciones, tarifas y Alias CBU de tu propio alojamiento.</li>
+          <li>Tocá <strong>+ Simular consulta entrante</strong> en la Bandeja Omnicanal para ver cómo ConserjerIA responde, calcula el precio exacto según fechas y pre-bloquea en el Rack.</li>
+        </ol>
+      </section>
+
+      <!-- 3. ROADMAP 5 DÍAS -->
+      <section id="roadmap" class="guide-sec searchable-sec">
+        <div class="sec-kicker">03 · Plan de implementación</div>
+        <h2>
+          <svg aria-hidden="true" style="width:24px;height:24px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5" fill="var(--accent-pine)" fill-opacity="0.24"/><circle cx="19" cy="18" r="2.5" fill="var(--accent-pine)" fill-opacity="0.24"/><path d="M7.5 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7.5"/></svg>
+          Roadmap en 5 Días para Dominar ConserjerIA
+        </h2>
+        <p>Tildá cada paso a medida que avanzás. Tu progreso queda guardado automáticamente en este dispositivo.</p>
+
+        <div class="day-card">
+          <div class="day-head"><span class="day-badge">Día 1 · Cerebro del Hotel</span><small style="color:var(--text-muted);font-weight:600;">15 minutos</small></div>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="c_d1_1" /><span>Cargá nombre, dirección, horarios de check-in/out, Wi-Fi y política de mascotas en <strong>Cerebro del Hotel</strong>.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d1_2" /><span>Definí tus categorías de habitaciones con <strong>Tarifa Directa</strong> y <strong>Tarifa Booking/OTA</strong> para mostrar el ahorro real.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d1_3" /><span>Configurá tu <strong>Alias / CBU</strong> y porcentaje de seña (recomendado: 30% en Argentina).</span></label></li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head"><span class="day-badge">Día 2 · Rack y Temporadas</span><small style="color:var(--text-muted);font-weight:600;">10 minutos</small></div>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="c_d2_1" /><span>Entrá a <strong>Rack de Habitaciones</strong> y cargá tus reservas ya confirmadas de las próximas semanas.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d2_2" /><span>Probá el selector de regla tarifaria: <em>Estándar</em>, <em>Finde Largo (+15%)</em> o <em>Promo 3×2 (-15%)</em>.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d2_3" /><span>Emití tu primer <strong>Voucher de Reserva</strong> desde la pestaña Reservas.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head"><span class="day-badge">Día 3 · Bandeja Omnicanal IA</span><small style="color:var(--text-muted);font-weight:600;">10 minutos</small></div>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="c_d3_1" /><span>Simulá una consulta por <strong>WhatsApp</strong>, una por <strong>Email (con Factura A)</strong> y un <strong>Instagram DM</strong>.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d3_2" /><span>Verificá cómo un grupo corporativo (+10 pax) dispara el <strong>Escalamiento inteligente</strong> a gerencia.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d3_3" /><span>Probá confirmar una pre-reserva desde el hilo y chequeá que se actualice al instante en el Rack.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head"><span class="day-badge">Día 4 · Micro-Web Directa &amp; App PWA</span><small style="color:var(--text-muted);font-weight:600;">10 minutos</small></div>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="c_d4_1" /><span>Abrí tu <a href="hotel-demo.html">Micro-Web de Reserva Directa</a> y hacé una prueba de reserva como si fueras huésped.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d4_2" /><span>Pegá el enlace de tu Micro-Web en tu bio de <strong>Instagram</strong>, perfil de <strong>Google Maps</strong> y mensaje automático de WhatsApp.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d4_3" /><span>Instalá ConserjerIA como <strong>App (PWA)</strong> en el celular de recepción o tablet de mostrador.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head"><span class="day-badge">Día 5 · Ciclo del Huésped y KPIs</span><small style="color:var(--text-muted);font-weight:600;">10 minutos</small></div>
+          <ul class="task-list">
+            <li class="task-item"><label><input type="checkbox" data-task="c_d5_1" /><span>Revisá las 4 plantillas de <strong>Ciclo del Huésped</strong> (Confirmación, Pre-check-in 48h, Bienvenida Wi-Fi y Reseña 5★).</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d5_2" /><span>Consultá la pestaña <strong>KPIs</strong> para medir comisiones OTA ahorradas y tasa de respuesta automática.</span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="c_d5_3" /><span>Si querés conectar tu casilla <code>reservas@</code>, WhatsApp Business e Instagram DM en vivo vía n8n, escribinos por WhatsApp para activarlo.</span></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. LOS 6 MÓDULOS -->
+      <section id="modulos" class="guide-sec searchable-sec">
+        <div class="sec-kicker">04 · Recorrido por la App</div>
+        <h2>Qué hace cada uno de los 6 módulos de ConserjerIA</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" fill="var(--accent-pine)" fill-opacity="0.16"/></svg>
+              1. Inbox Omnicanal (Mail · WhatsApp · IG)
+            </h3>
+            <p>Unifica todas las conversaciones entrantes. La IA redacta y responde automáticamente con disponibilidad real, tarifas, servicios y cierre con seña, marcando alertas si un caso requiere intervención humana.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M2 18V7"/><path d="M2 14h20v4"/><path d="M22 14v-3a3 3 0 0 0-3-3h-8v6" fill="var(--accent-pine)" fill-opacity="0.16"/><circle cx="6.5" cy="10.5" r="2"/></svg>
+              2. Rack Visual de Habitaciones
+            </h3>
+            <p>Grilla de disponibilidad día por día y habitación por habitación. Cambiá reglas tarifarias de temporada en 1 clic y evitá overbooking cuando la IA cotiza fechas.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" fill="var(--accent-pine)" fill-opacity="0.15"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              3. Reservas y Vouchers
+            </h3>
+            <p>Listado completo de pre-reservas, confirmadas y check-ins con control de seña del 30%, saldo restante a cobrar en recepción y envío de voucher por WhatsApp.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="var(--accent-pine)" fill-opacity="0.22"/></svg>
+              4. Ciclo del Huésped
+            </h3>
+            <p>Secuencia de mensajes clave: confirmación de seña, recordatorio pre-check-in 48 hs antes con mapa y estacionamiento, bienvenida con Wi-Fi y solicitud de reseña 5 estrellas post-estadía.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="var(--accent-pine)" fill-opacity="0.16"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              5. Cerebro del Hotel
+            </h3>
+            <p>Tu fuente única de verdad: habitaciones, fotos, tarifas directas vs OTA, desayuno, pileta/termas, accesibilidad, guía turística local y Alias CBU. Cambiás un dato y se actualiza en los 3 canales y la Micro-Web.</p>
+          </div>
+          <div class="mini-card">
+            <h3>
+              <svg aria-hidden="true" style="width:17px;height:17px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="var(--accent-pine)" fill-opacity="0.2"/><rect x="10" y="7" width="4" height="14" rx="1" fill="var(--accent-pine)" fill-opacity="0.2"/><rect x="17" y="3" width="4" height="18" rx="1" fill="var(--accent-pine)" fill-opacity="0.2"/></svg>
+              6. KPIs y Ahorro OTA
+            </h3>
+            <p>Métricas claras de ocupación, ingresos directos generados, comisiones ahorradas frente a OTAs (15%–20%) y porcentaje de consultas resueltas automáticamente en menos de 1 minuto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MICRO-WEB Y PWA -->
+      <section id="microweb-pwa" class="guide-sec searchable-sec">
+        <div class="sec-kicker">05 · Canal directo y movilidad</div>
+        <h2>
+          <svg aria-hidden="true" style="width:22px;height:22px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5" fill="var(--accent-pine)" fill-opacity="0.16"/><path d="M12 7v6m0 0-2.5-2.5M12 13l2.5-2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Micro-Web de Reserva Directa + App Instalable (PWA)
+        </h2>
+        <p>ConserjerIA incluye una <strong>Micro-Web pública propia</strong> (<a href="hotel-demo.html">ver demo aquí</a>) que toma tus habitaciones, beneficios directos y disponibilidad en vivo desde la App para que cualquier viajero reserve en 2 minutos sin intermediarios.</p>
+
+        <h3>Cómo instalar ConserjerIA como App en recepción, celular o iPad</h3>
+        <ul>
+          <li><strong>Android (Chrome):</strong> tocá el botón <strong>Instalar App</strong> arriba en la barra (o menú ⋮ → <em>Instalar aplicación</em>). Se crea el ícono directo en tu pantalla principal sin ocupar espacio de Play Store.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> tocá el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) → elegí <strong>Agregar a inicio</strong> → <strong>Agregar</strong>.</li>
+          <li><strong>PC de Recepción (Chrome / Edge):</strong> hacé clic en el ícono de instalación en la barra de direcciones (arriba a la derecha) para tener ConserjerIA como ventana dedicada en el escritorio.</li>
+        </ul>
+      </section>
+
+      <!-- 6. PROMPTS Y CONSULTAS LISTAS -->
+      <section id="prompts" class="guide-sec searchable-sec">
+        <div class="sec-kicker">06 · Práctica inmediata</div>
+        <h2>
+          <svg aria-hidden="true" style="width:22px;height:22px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--accent-pine)" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+          6 Consultas Reales Listas para Copiar y Probar
+        </h2>
+        <p>Copiá cualquiera de estos mensajes y pegalos en <strong>+ Simular consulta entrante</strong> dentro de la App para verificar cómo responde tu Conserje IA:</p>
+
+        <div class="grid-2">
+          <div class="prompt-card">
+            <div class="prompt-meta"><span class="prompt-tag">Email · Familiar + Factura A</span><button type="button" class="btn btn-outline btn-sm" onclick="copiarPrompt('cp1', this)" style="display:inline-flex;align-items:center;gap:5px;"><svg aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar</button></div>
+            <p id="cp1" class="prompt-text">Estimados, necesito presupuesto para 2 adultos y 2 niños por 3 noches, con pileta, cochera cubierta y emisión de Factura A.</p>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-meta"><span class="prompt-tag">Instagram DM · Mascotas + Finde</span><button type="button" class="btn btn-outline btn-sm" onclick="copiarPrompt('cp2', this)" style="display:inline-flex;align-items:center;gap:5px;"><svg aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar</button></div>
+            <p id="cp2" class="prompt-text">Hola! Qué linda la pileta, aceptan perrito chiquito? Tienen habitación disponible para el próximo fin de semana cerca de las Termas?</p>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-meta"><span class="prompt-tag">WhatsApp · Cierre con Seña</span><button type="button" class="btn btn-outline btn-sm" onclick="copiarPrompt('cp3', this)" style="display:inline-flex;align-items:center;gap:5px;"><svg aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar</button></div>
+            <p id="cp3" class="prompt-text">Dale, confirmame la reserva directa para 2 personas del viernes al domingo. Pasame el Alias así transfiero la seña ahora.</p>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-meta"><span class="prompt-tag">Email · Escalamiento Corporativo</span><button type="button" class="btn btn-outline btn-sm" onclick="copiarPrompt('cp4', this)" style="display:inline-flex;align-items:center;gap:5px;"><svg aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar</button></div>
+            <p id="cp4" class="prompt-text">Necesitamos bloquear 6 habitaciones para un encuentro empresarial de 14 personas el mes próximo, con desayuno y salón de reuniones.</p>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-meta"><span class="prompt-tag">WhatsApp · Late Check-out</span><button type="button" class="btn btn-outline btn-sm" onclick="copiarPrompt('cp5', this)" style="display:inline-flex;align-items:center;gap:5px;"><svg aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar</button></div>
+            <p id="cp5" class="prompt-text">Hola! Estamos hospedados y queremos consultar si mañana domingo podemos hacer late check-out hasta las 17 hs y cuánto sale.</p>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-meta"><span class="prompt-tag">Instagram DM · Comparativa Booking</span><button type="button" class="btn btn-outline btn-sm" onclick="copiarPrompt('cp6', this)" style="display:inline-flex;align-items:center;gap:5px;"><svg aria-hidden="true" style="width:13px;height:13px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.22"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Copiar</button></div>
+            <p id="cp6" class="prompt-text">Los vi recién en Booking para la semana que viene. Si reservo directo con ustedes tienen mejor precio o algún beneficio incluido?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PLANES Y MERCADO PAGO -->
+      <section id="planes" class="guide-sec searchable-sec">
+        <div class="sec-kicker">07 · Suscripción transparente</div>
+        <h2>
+          <svg aria-hidden="true" style="width:22px;height:22px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="var(--accent-pine)" fill-opacity="0.18"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Planes, 5 días gratis y pago en pesos vía Mercado Pago
+        </h2>
+        <p>Todos los alojamientos comienzan con <strong>5 días de prueba gratis sin tarjeta</strong>. Se paga en pesos argentinos al Dólar Oficial del día por Mercado Pago y <strong>jamás cobramos comisión por reserva generada</strong>.</p>
+        <div style="overflow-x:auto;">
+          <table class="plans-table">
+            <thead>
+              <tr><th>Plan</th><th>Precio de referencia</th><th>Ideal para</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hotel Boutique</strong></td><td>USD 39 / mes (en ARS oficial)</td><td>Hoteles hasta 25 habitaciones, posadas o complejos de cabañas</td></tr>
+              <tr><td><strong>Pack Trimestral</strong></td><td>USD 99 cada 3 meses (ahorrás 15%)</td><td>Alojamientos que quieren congelar tarifa por temporada</td></tr>
+              <tr><td><strong>Cadena / Multi-Propiedad</strong></td><td>USD 79 / mes (en ARS oficial)</td><td>Hasta 5 hoteles o complejos gestionados desde un solo panel</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. PREGUNTAS FRECUENTES -->
+      <section id="problemas" class="guide-sec searchable-sec">
+        <div class="sec-kicker">08 · Soluciones rápidas</div>
+        <h2>
+          <svg aria-hidden="true" style="width:22px;height:22px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="var(--accent-pine)" fill-opacity="0.18"/></svg>
+          ¿Qué hago si...? (Preguntas frecuentes)
+        </h2>
+
+        <details class="faq-item">
+          <summary>¿Cómo evito que la IA venda una habitación que ya ocupé por teléfono o mostrador?</summary>
+          <p>Anotando cualquier reserva manual en la pestaña <strong>Rack</strong> o <strong>Reservas</strong> (tarda 15 segundos). ConserjerIA verifica el rack antes de cotizar y nunca ofrece una habitación bloqueada.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo conecto mi casilla reservas@, WhatsApp Business e Instagram DM reales?</summary>
+          <p>La app funciona de inmediato en modo operativo y simulador para configurar tu Cerebro y Micro-Web. Cuando quieras encender las respuestas automáticas en vivo sobre tu correo IMAP/SMTP, WhatsApp Business API e Instagram DM vía n8n, escribinos por WhatsApp y te lo dejamos conectado en el día.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa si un cliente pregunta algo complejo o pide un grupo grande?</summary>
+          <p>ConserjerIA detecta automáticamente grupos grandes (+10 personas), eventos especiales o reclamos sensibles, responde cordialmente que deriva a gerencia y marca el hilo en la bandeja con alerta de escalamiento humano.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo usar ConserjerIA en la PC de recepción, en mi celular y en un iPad al mismo tiempo?</summary>
+          <p>Sí. ConserjerIA es una PWA responsive adaptada para celulares, tablets (iPad Air vertical/horizontal) y computadoras de recepción sin instalar programas pesados.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿ConserjerIA cobra comisión sobre las reservas que genera?</summary>
+          <p><strong>No, 0% comisión.</strong> La seña del huésped va directo a tu Alias/CBU o cuenta de Mercado Pago. Solo abonás tu suscripción mensual o trimestral fija.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Se pueden actualizar tarifas rápido para un fin de semana largo o temporada alta?</summary>
+          <p>Sí. En el Rack tenés reglas rápidas (Estándar, Finde Largo +15%, Promo 3×2 -15%) y en Cerebro del Hotel podés editar cualquier tarifa base en segundos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa con la privacidad de los datos de mis huéspedes?</summary>
+          <p>Cumplimos con arquitectura privada y Ley 25.326 de Protección de Datos Personales. Tus datos operativos no se venden ni se comparten con terceros ni con OTAs. Podés ver todo el detalle en <a href="terminos.html">Términos y Privacidad</a>.</p>
+        </details>
+      </section>
+
+      <!-- 9. GLOSARIO HOTELERO -->
+      <section id="glosario" class="guide-sec searchable-sec">
+        <div class="sec-kicker">09 · Referencia rápida</div>
+        <h2>
+          <svg aria-hidden="true" style="width:22px;height:22px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" fill="var(--accent-pine)" fill-opacity="0.16"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" fill="var(--accent-pine)" fill-opacity="0.1"/></svg>
+          Glosario hotelero rápido
+        </h2>
+        <div class="grid-2">
+          <div class="mini-card"><h3>OTA (Online Travel Agency)</h3><p>Plataformas intermediarias como Booking, Despegar o Airbnb que suelen cobrar entre 15% y 20% de comisión por cada reserva.</p></div>
+          <div class="mini-card"><h3>Tarifa Directa</h3><p>Precio preferencial que ofrecés al huésped que reserva sin intermediarios (por WhatsApp, Mail, Instagram o tu Micro-Web), ahorrando comisiones.</p></div>
+          <div class="mini-card"><h3>Rack de Habitaciones</h3><p>Calendario visual que cruza habitaciones con fechas para ver de un vistazo qué está libre, pre-reservado, confirmado u ocupado.</p></div>
+          <div class="mini-card"><h3>Pre-reserva con Seña</h3><p>Bloqueo temporal de una habitación mientras el huésped transfiere el 30% de seña a tu Alias/CBU o Mercado Pago para confirmar.</p></div>
+          <div class="mini-card"><h3>Escalamiento Inteligente</h3><p>Regla por la cual la IA pausa la automatización y avisa a recepción o gerencia cuando detecta grupos corporativos, eventos o quejas.</p></div>
+          <div class="mini-card"><h3>Pre-check-in 48 hs</h3><p>Mensaje proactivo enviado dos días antes del ingreso con ubicación exacta, horarios, estacionamiento y solicitud de DNI para agilizar la llegada.</p></div>
+          <div class="mini-card"><h3>ADR y Ocupación</h3><p>Tarifa diaria promedio cobrada por habitación ocupada (ADR) y porcentaje de habitaciones vendidas sobre el total disponible.</p></div>
+          <div class="mini-card"><h3>PWA (App Instalable)</h3><p>Tecnología web que permite instalar ConserjerIA en Android, iPhone, iPad o PC como app nativa sin pasar por tiendas.</p></div>
+        </div>
+
+        <div class="callout callout-gold" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div>
+            <strong>¿Listo para probar ConserjerIA en tu alojamiento?</strong><br />
+            Abrí la App ahora o escribinos por WhatsApp si querés que te configuremos el Cerebro del Hotel con vos.
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="app.html" class="btn btn-primary btn-sm">Abrir ConserjerIA →</a>
+            <a href="https://wa.me/5493425387578?text=Hola%2C%20quiero%20ayuda%20para%20configurar%20ConserjerIA%20en%20mi%20hotel" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Hablar por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <footer class="guide-footer">
+    <div class="footer-links">
+      <a href="index.html">Inicio ConserjerIA</a>
+      <a href="app.html">Abrir App PWA</a>
+      <a href="hotel-demo.html">Micro-Web Demo</a>
+      <a href="#roadmap">Roadmap 5 días</a>
+      <a href="#problemas">Preguntas frecuentes</a>
+      <a href="terminos.html">Términos y Privacidad</a>
+      <a href="https://wa.me/5493425387578?text=Hola%2C%20necesito%20ayuda%20con%20ConserjerIA" target="_blank" rel="noopener">WhatsApp Soporte</a>
+    </div>
+    <div>© 2026 ConserjerIA · Desarrollado por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina)</div>
+  </footer>
+
+  <script>
+    const ROADMAP_KEY = 'conserjeria_roadmap_v1';
+
+    function updateRoadmapProgress() {
+      const boxes = Array.from(document.querySelectorAll('input[data-task]'));
+      const state = {};
+      let done = 0;
+      boxes.forEach((cb) => {
+        state[cb.dataset.task] = cb.checked;
+        const li = cb.closest('.task-item');
+        if (cb.checked) { done++; if (li) li.classList.add('done'); }
+        else if (li) { li.classList.remove('done'); }
+      });
+      try { localStorage.setItem(ROADMAP_KEY, JSON.stringify(state)); } catch (_) {}
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      const pctEl = document.getElementById('prog-pct');
+      const fillEl = document.getElementById('prog-fill');
+      const cntEl = document.getElementById('prog-count');
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (cntEl) cntEl.textContent = `${done} de ${boxes.length} pasos completados`;
+    }
+
+    (function initRoadmap() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(ROADMAP_KEY) || '{}'); } catch (_) {}
+      document.querySelectorAll('input[data-task]').forEach((cb) => {
+        cb.checked = Boolean(saved[cb.dataset.task]);
+        cb.addEventListener('change', updateRoadmapProgress);
+      });
+      updateRoadmapProgress();
+    })();
+
+    function resetRoadmap() {
+      if (!confirm('¿Reiniciar todas las casillas de tu roadmap de 5 días?')) return;
+      document.querySelectorAll('input[data-task]').forEach((cb) => { cb.checked = false; });
+      updateRoadmapProgress();
+    }
+
+    async function copiarPrompt(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = btn.innerHTML;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        btn.textContent = '✓ ¡Copiado!';
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = el.textContent.trim();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '✓ ¡Copiado!';
+      }
+      setTimeout(() => { btn.innerHTML = prev; }, 2000);
+    }
+
+    function filtrarGuia(q) {
+      const term = (q || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const secs = document.querySelectorAll('.searchable-sec');
+      let visibles = 0;
+      secs.forEach((sec) => {
+        const txt = sec.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const match = !term || txt.includes(term);
+        sec.classList.toggle('hidden-search', !match);
+        if (match) visibles++;
+      });
+      const empty = document.getElementById('search-empty');
+      if (empty) empty.classList.toggle('hidden-search', visibles > 0);
+    }
+  </script>
+  <script src="bot-widget.js" defer></script>
 </body>
 </html>

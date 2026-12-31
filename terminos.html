@@ -3,36 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Términos, Privacidad y Cero-Logs — ConserjerIA | LABStudioPna</title>
-  <link rel="icon" href="favicon.ico" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Términos de Uso y Política de Privacidad — ConserjerIA | LABStudio.pna</title>
+  <meta name="description" content="Términos de uso, política de privacidad y arquitectura cero-logs de ConserjerIA, recepción hotelera omnicanal con IA desarrollada por LABStudio.pna en Argentina." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="tokens.css" />
   <script src="tracker.js" defer></script>
   <style>
-    .legal-wrap { max-width: 820px; margin: 0 auto; padding: 36px 20px 70px; }
-    .legal-box { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 28px; }
-    h1 { font-family: var(--font-serif); font-size: 38px; font-weight: 400; margin: 0 0 12px; }
-    h2 { font-size: 18px; margin: 22px 0 8px; }
-    p, li { font-size: 14.5px; color: var(--text-secondary); line-height: 1.65; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary); line-height: 1.7; }
+
+    header.legal-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(251, 249, 244, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle); padding: 0 20px;
+    }
+    .nav { max-width: 920px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; color: var(--text-primary); }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .brand em { font-style: normal; color: var(--accent-pine); }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 600; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent-pine); }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 48px 20px 80px; }
+    h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.1; margin: 0 0 8px; color: var(--text-primary); }
+    .subtitulo { color: var(--text-muted); font-size: 14px; margin: 0 0 34px; }
+
+    .toc { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: 14px; padding: 20px 24px; margin-bottom: 38px; box-shadow: var(--shadow-xs); }
+    .toc h3 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--accent-brass); margin: 0 0 10px; }
+    .toc ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; }
+    .toc a { color: var(--text-secondary); text-decoration: none; font-size: 13.8px; font-weight: 500; }
+    .toc a:hover { color: var(--accent-pine); text-decoration: underline; }
+
+    section { margin-bottom: 36px; scroll-margin-top: 80px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 22px 24px; }
+    h2 { font-family: var(--font-serif); font-weight: 400; font-size: 24px; color: var(--text-primary); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
+    p, li { font-size: 14.5px; color: var(--text-secondary); }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+
+    .highlight { background: var(--accent-pine-soft); border-left: 3.5px solid var(--accent-pine); border-radius: 0 10px 10px 0; padding: 14px 16px; margin: 14px 0; }
+    .highlight p { margin: 0; color: var(--text-primary); font-size: 14px; }
+    .warning { background: rgba(198, 146, 73, 0.12); border-left: 3.5px solid var(--accent-brass); border-radius: 0 10px 10px 0; padding: 14px 16px; margin: 14px 0; }
+    .warning p { margin: 0; color: var(--text-primary); font-size: 14px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.8px; }
+    th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--border-subtle); }
+    th { background: var(--bg-canvas); color: var(--text-primary); font-weight: 700; }
+
+    footer { border-top: 1px solid var(--border-default); padding: 28px 20px 44px; text-align: center; color: var(--text-muted); font-size: 13px; background: var(--bg-surface); }
+    footer a { color: var(--accent-pine); text-decoration: underline; font-weight: 600; margin: 0 8px; }
+
+    @media (max-width: 680px) {
+      .toc ul { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .container { padding: 30px 14px 60px; }
+      section { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
-  <div class="legal-wrap">
-    <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
-      <a href="index.html" style="font-weight:800;">← Volver a ConserjerIA</a>
-      <a href="app.html" class="btn btn-primary btn-sm">Ir a la App</a>
+  <header class="legal-header">
+    <div class="nav">
+      <a href="index.html" class="brand">
+        <img src="icon.svg" alt="ConserjerIA" />
+        <span>Conserjer<em>IA</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="guia-completa.html">Guía Completa</a>
+        <a href="guia-completa.html#roadmap">Roadmap</a>
+        <a href="app.html" class="btn btn-primary btn-sm">Ir a la App →</a>
+      </div>
     </div>
-    <article class="legal-box">
-      <h1>Términos de Uso y Privacidad</h1>
-      <p>Última actualización: Diciembre 2026 · Operado por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina).</p>
-      <h2>1. Alcance del servicio</h2>
-      <p>ConserjerIA es una plataforma SaaS PWA de asistencia hotelera, bandeja omnicanal (Email, WhatsApp e Instagram DM), rack de habitaciones y micro-web de reserva directa. El establecimiento hotelero mantiene en todo momento la titularidad de sus tarifas, políticas de cancelación y cobro de señas.</p>
-      <h2>2. Privacidad y propiedad de los datos</h2>
-      <p>Los datos operativos de pruebas y uso local se almacenan exclusivamente en el navegador del usuario (<code>localStorage</code>). Al activar integraciones con n8n, los mensajes de huéspedes se procesan únicamente para responder consultas y gestionar reservas del establecimiento, bajo política de privacidad y Ley 25.326 de Protección de Datos Personales de la República Argentina.</p>
-      <h2>3. Planes, prueba gratuita y cancelación</h2>
-      <p>Todos los planes incluyen 5 días de prueba sin tarjeta. Las suscripciones (Plan Hotel USD 39/mes, Pack Trimestral USD 99 y Cadena USD 79/mes) se abonan sin comisiones adicionales sobre las reservas directas generadas y pueden cancelarse en cualquier momento.</p>
-      <h2>4. Contacto</h2>
-      <p>Consultas comerciales o soporte técnico: <a href="mailto:labstudio.pna@gmail.com" style="color:var(--accent-pine);font-weight:700;">labstudio.pna@gmail.com</a> · WhatsApp <a href="https://wa.me/5493425387578" target="_blank" rel="noopener" style="color:var(--accent-pine);font-weight:700;">+54 9 3425 387578</a>.</p>
-    </article>
+  </header>
+
+  <div class="container">
+    <h1>Términos de Uso y Política de Privacidad</h1>
+    <p class="subtitulo">Última actualización: diciembre de 2026 · Operado por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina)</p>
+
+    <div class="toc">
+      <h3>Contenido</h3>
+      <ul>
+        <li><a href="#que-es">1. Qué es ConserjerIA</a></li>
+        <li><a href="#como-funciona">2. Cómo funciona técnicamente</a></li>
+        <li><a href="#privacidad">3. Privacidad y Ley 25.326</a></li>
+        <li><a href="#cuenta">4. Tu cuenta y acceso</a></li>
+        <li><a href="#clave">5. Clave personal y uso justo</a></li>
+        <li><a href="#responsabilidad">6. Responsabilidad hotelera</a></li>
+        <li><a href="#planes">7. Planes, 5 días gratis y Mercado Pago</a></li>
+        <li><a href="#uso-aceptable">8. Uso aceptable</a></li>
+        <li><a href="#cambios">9. Cambios a este documento</a></li>
+        <li><a href="#contacto">10. Contacto y soporte</a></li>
+      </ul>
+    </div>
+
+    <section id="que-es">
+      <h2>1. Qué es ConserjerIA</h2>
+      <p>ConserjerIA es una plataforma SaaS PWA desarrollada por <strong>LABStudio.pna</strong> (Paraná, Entre Ríos, Argentina) que utiliza inteligencia artificial para asistir a hoteles boutique, complejos termales, apart hoteles y cabañas en la recepción omnicanal (Email, WhatsApp e Instagram DM), gestión de rack de habitaciones, emisión de vouchers y reserva directa mediante micro-web.</p>
+      <p>ConserjerIA es una <strong>herramienta tecnológica de asistencia y automatización</strong>. El alojamiento titular mantiene en todo momento el control absoluto sobre sus tarifas, políticas de cancelación, facturación y cobro directo de señas.</p>
+    </section>
+
+    <section id="como-funciona">
+      <h2>2. Cómo funciona técnicamente</h2>
+      <p>ConserjerIA fue diseñada bajo un principio de mínima exposición de datos:</p>
+      <table>
+        <thead>
+          <tr><th>Tipo de dato</th><th>Dónde vive</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cerebro del Hotel, Rack y Reservas locales</strong></td><td>Tu navegador (<code>localStorage</code>)</td><td>Operación instantánea y offline-first en recepción, celular o iPad.</td></tr>
+          <tr><td><strong>Consultas procesadas por IA / n8n</strong></td><td>En memoria durante la respuesta</td><td>Redactar cotizaciones y respuestas con tus tarifas; no se entrenan modelos con tus datos.</td></tr>
+          <tr><td><strong>Cuenta y estado de suscripción</strong></td><td>Registro mínimo de acceso</td><td>Validar prueba de 5 días y habilitación de plan pago vía Mercado Pago.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="privacidad">
+      <h2>3. Privacidad y tratamiento de datos (Ley 25.326)</h2>
+      <div class="highlight">
+        <p><strong>Compromiso Cero-Logs y No Reventa:</strong> LABStudio.pna jamás vende, alquila ni comparte listas de huéspedes, teléfonos, correos ni tarifas de tu hotel con terceros ni con agencias OTA.</p>
+      </div>
+      <p>El tratamiento de datos personales se realiza conforme a la <strong>Ley 25.326 de Protección de Datos Personales</strong> de la República Argentina. Podés solicitar la actualización o eliminación definitiva de tu cuenta en cualquier momento escribiendo a <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a>.</p>
+    </section>
+
+    <section id="cuenta">
+      <h2>4. Tu cuenta</h2>
+      <p>El acceso a ConserjerIA puede realizarse mediante inicio de sesión en 1 clic con Google o mediante tu email y clave personal. Sos responsable de mantener la confidencialidad de tu dispositivo y acceso en recepción.</p>
+    </section>
+
+    <section id="clave">
+      <h2>5. Clave personal y cupo de uso</h2>
+      <p>ConserjerIA no requiere que el hotel contrate ni configure API keys externas de IA. La infraestructura y el proxy seguro están incluidos en tu suscripción bajo parámetros de uso comercial razonable para la operación diaria del alojamiento.</p>
+    </section>
+
+    <section id="responsabilidad">
+      <h2>6. Responsabilidad hotelera</h2>
+      <div class="warning">
+        <p><strong>Importante:</strong> El establecimiento es único responsable de mantener actualizado su Rack de Habitaciones, verificar acreditaciones bancarias/Alias de señas, emitir facturas fiscales (A/B/C) y cumplir las normas de defensa del consumidor y hospedaje vigentes.</p>
+      </div>
+      <p>LABStudio.pna no actúa como agencia de viajes ni intermediario financiero y no percibe comisiones sobre las reservas directas concretadas por el hotel.</p>
+    </section>
+
+    <section id="planes">
+      <h2>7. Planes, prueba gratuita y pagos</h2>
+      <ul>
+        <li><strong>Prueba gratuita:</strong> 5 días de acceso completo sin tarjeta de crédito.</li>
+        <li><strong>Suscripción sin comisiones:</strong> Plan Hotel Boutique (USD 39/mes), Pack Trimestral (USD 99 cada 3 meses) y Plan Cadena Multi-Propiedad (USD 79/mes), abonables en pesos argentinos al Dólar Oficial del día a través de <strong>Mercado Pago</strong>.</li>
+        <li><strong>Cancelación libre:</strong> No existe permanencia mínima ni débito oculto; podés dejar de renovar en cualquier momento.</li>
+      </ul>
+    </section>
+
+    <section id="uso-aceptable">
+      <h2>8. Uso aceptable</h2>
+      <p>No está permitido utilizar ConserjerIA para envío masivo de spam no solicitado, suplantación de identidad de terceros alojamientos ni intentos de vulnerar o sobrecargar los endpoints de automatización.</p>
+    </section>
+
+    <section id="cambios">
+      <h2>9. Cambios a este documento</h2>
+      <p>Podemos actualizar estos términos para reflejar mejoras técnicas o requisitos legales. La fecha de la última actualización siempre figura al encabezado de esta página.</p>
+    </section>
+
+    <section id="contacto">
+      <h2>10. Contacto</h2>
+      <p>Para soporte técnico, conexiones personalizadas (Email IMAP/SMTP, WhatsApp Business, Instagram DM) o consultas legales:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a></li>
+        <li><strong>WhatsApp directo:</strong> <a href="https://wa.me/5493425387578?text=Hola%2C%20consulto%20por%20ConserjerIA" target="_blank" rel="noopener">+54 9 3425 387578</a></li>
+        <li><strong>Ubicación:</strong> LABStudio.pna · Paraná, Entre Ríos, Argentina.</li>
+      </ul>
+    </section>
   </div>
+
+  <footer>
+    <div style="margin-bottom:8px;">
+      <a href="index.html">Inicio</a>
+      <a href="app.html">App PWA</a>
+      <a href="guia-completa.html">Guía Completa</a>
+      <a href="guia-completa.html#roadmap">Roadmap 5 días</a>
+      <a href="hotel-demo.html">Micro-Web Demo</a>
+    </div>
+    <div>© 2026 ConserjerIA · LABStudio.pna · Paraná, Entre Ríos, Argentina</div>
+  </footer>
 </body>
 </html>

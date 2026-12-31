@@ -135,7 +135,7 @@
 </head>
 <body>
   <div class="demo-banner">
-    <span>✨ Vista pública generada por <strong>ConserjerIA</strong> · Sincronizada con tus tarifas y rack de la App.</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;"><svg aria-hidden="true" style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/></svg><span>Vista pública generada por <strong>ConserjerIA</strong> · Sincronizada con tus tarifas y rack de la App.</span></span>
     <a href="app.html">← Volver al Panel de Recepción IA</a>
   </div>
 
@@ -298,12 +298,13 @@
       document.getElementById('mwParkingInfo').textContent = h.parkingInfo;
       document.getElementById('mwAccessInfo').textContent = `${h.accessibility} ${h.petsPolicy}`;
       document.getElementById('mwPerksList').innerHTML = (h.directPerks || []).map((p) => `<li>✓ ${p}</li>`).join('');
+      const ico = (d) => `<svg aria-hidden="true" style="width:15px;height:15px;stroke:var(--accent-pine);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24">${d}</svg>`;
       document.getElementById('mwContactBox').innerHTML = `
-        <div>📍 ${h.address}</div>
-        <div>📞 ${h.phone}</div>
-        <div>✉️ ${h.email}</div>
-        <div>🕒 Check-in ${h.checkIn} hs · Check-out ${h.checkOut} hs</div>
-        <div>💳 Seña ${h.depositPct}% · Alias: <strong>${h.aliasCbu}</strong></div>
+        <div style="display:flex;align-items:center;gap:7px;">${ico('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="var(--accent-pine)" fill-opacity="0.16"/><circle cx="12" cy="10" r="3"/>')}<span>${h.address}</span></div>
+        <div style="display:flex;align-items:center;gap:7px;">${ico('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="var(--accent-pine)" fill-opacity="0.16"/>')}<span>${h.phone}</span></div>
+        <div style="display:flex;align-items:center;gap:7px;">${ico('<rect x="3" y="5" width="18" height="14" rx="2" fill="var(--accent-pine)" fill-opacity="0.16"/><polyline points="3 7 12 13 21 7"/>')}<span>${h.email}</span></div>
+        <div style="display:flex;align-items:center;gap:7px;">${ico('<circle cx="12" cy="12" r="9" fill="var(--accent-pine)" fill-opacity="0.16"/><polyline points="12 7 12 12 15 15"/>')}<span>Check-in ${h.checkIn} hs · Check-out ${h.checkOut} hs</span></div>
+        <div style="display:flex;align-items:center;gap:7px;">${ico('<rect x="2" y="5" width="20" height="14" rx="2" fill="var(--accent-pine)" fill-opacity="0.16"/><line x1="2" y1="10" x2="22" y2="10"/>')}<span>Seña ${h.depositPct}% · Alias: <strong>${h.aliasCbu}</strong></span></div>
       `;
 
       const inEl = document.getElementById('mwIn');
@@ -428,7 +429,7 @@
               Ya aparece en el Rack de <strong>ConserjerIA</strong>. Para confirmar definitivamente transferí la seña de <strong>${AI.formatARS(selectedBooking.deposit)}</strong> al Alias <strong><code>${h.aliasCbu}</code></strong> y enviá el comprobante por WhatsApp.
             </p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-primary btn-sm" href="https://wa.me/${h.whatsapp}?text=${waMsg}" target="_blank" rel="noopener">💬 Enviar comprobante por WhatsApp</a>
+              <a class="btn btn-primary btn-sm" href="https://wa.me/${h.whatsapp}?text=${waMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;"><svg aria-hidden="true" style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor" fill-opacity="0.18"/></svg>Enviar comprobante por WhatsApp</a>
               <a class="btn btn-outline btn-sm" href="app.html">Ver en el Rack de la App →</a>
             </div>
           </div>
