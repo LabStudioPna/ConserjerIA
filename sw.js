@@ -1,8 +1,10 @@
 /* ==========================================================================
-   ConserjerIA — Offline-First Service Worker (Network-First + Offline Cache)
+   ConserjerIA — Offline-First Service Worker (FiscoIA Dual Caching Model)
+   Network-First for HTML/JS/CSS (always fresh + offline fallback to app.html)
+   Cache-First for static icons & hotel photography
    ========================================================================== */
 
-const CACHE_NAME = 'conserjeria-v8';
+const CACHE_NAME = 'conserjeria-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,8 +13,12 @@ const CORE_ASSETS = [
   './guia-completa.html',
   './terminos.html',
   './manifest.json',
+  './favicon.ico',
+  './favicon-32.png',
   './icon.svg',
   './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
   './hero-hotel.jpg',
   './room-king.jpg',
   './room-queen.jpg',
@@ -34,34 +40,62 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => Promise.allSettled(CORE_ASSETS.map((u) => cache.add(u).catch(() => {}))))
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((u) => cache.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isDocOrCode =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.json');
+
+  if (isDocOrCode) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./app.html')))
+    );
+    return;
+  }
+
+  // Cache-first for static images & icons with background refresh
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && (response.status === 200 || response.type === 'opaque')) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request, { ignoreSearch: true }))
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
   );
 });

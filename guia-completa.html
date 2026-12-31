@@ -8,14 +8,31 @@
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1E4D3B" />
+  <meta name="theme-color" content="#131C24" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ConserjerIA" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="tokens.css" />
   <script src="tracker.js" defer></script>
+  <script>
+    (function () {
+      window.__labDeferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__labDeferredPrompt = e;
+        window.dispatchEvent(new CustomEvent('lab-pwa-ready'));
+      });
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      }
+    })();
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -211,6 +228,7 @@
         <a href="#problemas">FAQ</a>
       </nav>
       <div class="top-actions">
+        <button type="button" id="topInstallPwaBtn" class="btn-install-nav" data-install-pwa title="Instalar ConserjerIA en tu celular, tablet o PC"><svg style="width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span>App</span><span class="pwa-ready-dot" aria-hidden="true"></span></button>
         <a href="hotel-demo.html" class="btn btn-outline btn-sm">Micro-Web</a>
         <a href="app.html" class="btn btn-primary btn-sm">Abrir App →</a>
       </div>
@@ -663,6 +681,7 @@
       if (empty) empty.classList.toggle('hidden-search', visibles > 0);
     }
   </script>
+  <script src="pwa-install.js" defer></script>
   <script src="bot-widget.js" defer></script>
 </body>
 </html>

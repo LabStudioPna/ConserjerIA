@@ -1,13 +1,17 @@
 {
+  "id": "/ConserjerIA/",
   "name": "ConserjerIA — Recepción IA Omnicanal y Reservas Directas para Hoteles",
   "short_name": "ConserjerIA",
   "description": "Plataforma SaaS PWA de conserjería IA para hoteles y cabañas: responde Email, WhatsApp e Instagram DM 24/7, gestiona rack de habitaciones y cierra reservas directas sin comisiones.",
   "start_url": "./app.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F7F4EE",
+  "orientation": "any",
+  "background_color": "#131C24",
   "theme_color": "#131C24",
   "lang": "es-AR",
+  "categories": ["business", "hospitality", "productivity"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
@@ -34,20 +38,24 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
-  "prefer_related_applications": false,
-  "screenshots": [
+  "shortcuts": [
     {
-      "src": "./og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "ConserjerIA — Recepción IA Hotelera"
+      "name": "Abrir Recepción IA",
+      "short_name": "Recepción",
+      "url": "./app.html?source=pwa",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Micro-Web Hotel Demo",
+      "short_name": "Micro-Web",
+      "url": "./hotel-demo.html",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Guía Completa",
+      "short_name": "Guía",
+      "url": "./guia-completa.html",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
