@@ -145,6 +145,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -153,7 +155,8 @@ body {
   background: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.55;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img, svg {

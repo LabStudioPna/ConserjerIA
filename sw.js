@@ -2,7 +2,7 @@
    ConserjerIA — Offline-First Service Worker (Network-First + Offline Cache)
    ========================================================================== */
 
-const CACHE_NAME = 'conserjeria-v1';
+const CACHE_NAME = 'conserjeria-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,8 @@ const CORE_ASSETS = [
   './tokens.css',
   './landing.css',
   './app.css',
+  './fisco-style-mobile.css',
+  './fisco-style-mobile.js',
   './hotel-presets.js',
   './concierge-ai.js',
   './landing.js',
