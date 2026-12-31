@@ -4,7 +4,7 @@
    Cache-First for static icons & hotel photography
    ========================================================================== */
 
-const CACHE_NAME = 'conserjeria-v9';
+const CACHE_NAME = 'conserjeria-v10';
 const CORE_ASSETS = [
   './',
   './index.html',

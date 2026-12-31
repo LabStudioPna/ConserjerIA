@@ -68,17 +68,33 @@
     t.__timer = setTimeout(() => t.classList.remove('show'), 3600);
   }
 
+  function refreshOpenModalIfReady() {
+    const m = document.getElementById('ciaPwaModal');
+    if (m && m.classList.contains('open')) {
+      const activeTabBtn = m.querySelector('.cia-pwa-tab.active');
+      const tab = activeTabBtn ? activeTabBtn.dataset.pwaTab : defaultTab;
+      const body = document.getElementById('ciaPwaBody');
+      if (body) {
+        body.innerHTML = renderTabBody(tab);
+        const direct = document.getElementById('ciaPwaDirectBtn');
+        if (direct) direct.addEventListener('click', () => triggerInstall(true));
+      }
+    }
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
     window.__labDeferredPrompt = e;
     syncInstallButtons();
+    refreshOpenModalIfReady();
   });
 
   window.addEventListener('lab-pwa-ready', () => {
     if (window.__labDeferredPrompt) {
       deferredPrompt = window.__labDeferredPrompt;
       syncInstallButtons();
+      refreshOpenModalIfReady();
     }
   });
 
