@@ -1,0 +1,335 @@
+/* ==========================================================================
+   ConserjerIA — Boutique Hospitality Design System (LABStudioPna)
+   Warm Limestone · Deep Slate Ink · Thermal Pine · Champagne Brass
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #F7F4EE;
+  --bg-subtle: #EDE7DC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FDFBF7;
+  --bg-ink: #131C24;
+  --bg-ink-soft: #1D2A36;
+
+  /* Text */
+  --text-primary: #131C24;
+  --text-secondary: #485662;
+  --text-muted: #72808C;
+  --text-on-ink: #F7F4EE;
+  --text-on-ink-muted: #A9B7C4;
+
+  /* Brand & Semantic Accents */
+  --accent-pine: #1F5E52;
+  --accent-pine-hover: #174B41;
+  --accent-pine-soft: #E4F2EE;
+  --accent-pine-ink: #103A32;
+
+  --accent-brass: #B88A44;
+  --accent-brass-hover: #9C7233;
+  --accent-brass-soft: #F8EFE0;
+  --accent-brass-ink: #6D4C1A;
+
+  --accent-wa: #1B8755;
+  --accent-wa-soft: #E6F6EE;
+  --accent-ig: #C1356B;
+  --accent-ig-soft: #FCEAF1;
+  --accent-mail: #2563A6;
+  --accent-mail-soft: #EAF2FB;
+
+  --accent-amber: #C47F16;
+  --accent-amber-soft: #FDF3DF;
+  --accent-amber-ink: #7A4D08;
+
+  --accent-danger: #BE3434;
+  --accent-danger-soft: #FDECEC;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(19, 28, 36, 0.08);
+  --border-default: rgba(19, 28, 36, 0.13);
+  --border-strong: rgba(19, 28, 36, 0.22);
+
+  /* Tactile layered elevation */
+  --shadow-xs: 0 1px 2px rgba(19, 28, 36, 0.04);
+  --shadow-sm: 0 2px 10px rgba(19, 28, 36, 0.05), 0 1px 2px rgba(19, 28, 36, 0.04);
+  --shadow-md: 0 12px 32px rgba(19, 28, 36, 0.08), 0 2px 6px rgba(19, 28, 36, 0.04);
+  --shadow-lg: 0 24px 60px rgba(19, 28, 36, 0.13), 0 4px 14px rgba(19, 28, 36, 0.06);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Spacing scale (8pt rhythm) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 260ms;
+}
+
+/* Modo Recepción Nocturna (High-Contrast Dark Mode) */
+[data-theme="night"] {
+  --bg-canvas: #0E151B;
+  --bg-subtle: #152029;
+  --bg-surface: #1A2732;
+  --bg-elevated: #21313E;
+  --bg-ink: #F7F4EE;
+  --bg-ink-soft: #E8E1D4;
+
+  --text-primary: #F4F1EA;
+  --text-secondary: #B8C4CE;
+  --text-muted: #8496A5;
+  --text-on-ink: #0E151B;
+  --text-on-ink-muted: #455664;
+
+  --accent-pine: #36A993;
+  --accent-pine-hover: #2C927E;
+  --accent-pine-soft: rgba(54, 169, 147, 0.16);
+  --accent-pine-ink: #89E5D2;
+
+  --accent-brass: #D9AD62;
+  --accent-brass-hover: #C89B4F;
+  --accent-brass-soft: rgba(217, 173, 98, 0.16);
+  --accent-brass-ink: #F5D99F;
+
+  --accent-wa: #36C27D;
+  --accent-wa-soft: rgba(54, 194, 125, 0.16);
+  --accent-ig: #F06292;
+  --accent-ig-soft: rgba(240, 98, 146, 0.16);
+  --accent-mail: #60A5FA;
+  --accent-mail-soft: rgba(96, 165, 250, 0.16);
+
+  --accent-amber: #E9A825;
+  --accent-amber-soft: rgba(233, 168, 37, 0.16);
+  --accent-amber-ink: #FAD57E;
+
+  --accent-danger: #F26464;
+  --accent-danger-soft: rgba(242, 100, 100, 0.16);
+
+  --border-subtle: rgba(247, 244, 238, 0.08);
+  --border-default: rgba(247, 244, 238, 0.14);
+  --border-strong: rgba(247, 244, 238, 0.24);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.56);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Typography utilities */
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.font-mono, .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.2;
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  background: var(--accent-pine);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(31, 94, 82, 0.24);
+}
+.btn-primary:hover {
+  background: var(--accent-pine-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(31, 94, 82, 0.30);
+}
+
+.btn-brass {
+  background: var(--accent-brass);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(184, 138, 68, 0.28);
+}
+.btn-brass:hover {
+  background: var(--accent-brass-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ink {
+  background: var(--bg-ink);
+  color: var(--text-on-ink);
+}
+.btn-ink:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+.btn-outline:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.btn-lg {
+  padding: 15px 28px;
+  font-size: 15.5px;
+  border-radius: 12px;
+}
+
+/* Badges & Channel Pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.tag-pine { background: var(--accent-pine-soft); color: var(--accent-pine-ink); }
+.tag-brass { background: var(--accent-brass-soft); color: var(--accent-brass-ink); }
+.tag-amber { background: var(--accent-amber-soft); color: var(--accent-amber-ink); }
+.tag-danger { background: var(--accent-danger-soft); color: var(--accent-danger); }
+.tag-wa { background: var(--accent-wa-soft); color: var(--accent-wa); }
+.tag-ig { background: var(--accent-ig-soft); color: var(--accent-ig); }
+.tag-mail { background: var(--accent-mail-soft); color: var(--accent-mail); }
+
+/* Toast Notification */
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-ink);
+  color: var(--text-on-ink);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  max-width: 360px;
+  pointer-events: auto;
+  animation: toastIn 220ms var(--ease-out);
+  border-left: 3px solid var(--accent-brass);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-pine);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .container { padding: 0 16px; }
+}

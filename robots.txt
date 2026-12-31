@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://labstudiopna.github.io/ConserjerIA/sitemap.xml

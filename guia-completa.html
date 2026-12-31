@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Completa — ConserjerIA | Poné tu hotel en piloto automático en 5 días</title>
+  <meta name="description" content="Guía interactiva paso a paso para implementar ConserjerIA en tu hotel boutique, apart o complejo de cabañas." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .guide-wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 72px; }
+    .guide-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+    .guide-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 18px; box-shadow: var(--shadow-xs); }
+    .guide-card h2 { font-family: var(--font-serif); font-size: 28px; margin: 0 0 10px; font-weight: 400; }
+    .guide-card p, .guide-card li { font-size: 14.5px; color: var(--text-secondary); line-height: 1.62; }
+    .prompt-chip { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; background: var(--bg-canvas); border: 1px solid var(--border-subtle); margin-top: 8px; font-size: 13.5px; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); font-size: 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="guide-wrap">
+    <div class="guide-top">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+        <img src="icon.svg" alt="" style="width:32px;height:32px;border-radius:8px;" /> ConserjerIA · Guía Completa
+      </a>
+      <div style="display:flex;gap:8px;">
+        <a href="hotel-demo.html" class="btn btn-outline btn-sm">Ver Micro-Web</a>
+        <a href="app.html" class="btn btn-primary btn-sm">Abrir App →</a>
+      </div>
+    </div>
+
+    <div style="margin-bottom:26px;">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-brass);margin-bottom:8px;">Onboarding en 5 pasos</div>
+      <h1 class="font-serif" style="font-size:clamp(34px,4.5vw,52px);margin:0 0 10px;line-height:1.06;">Cómo poner tu recepción hotelera en piloto automático 24/7.</h1>
+      <p style="color:var(--text-secondary);font-size:16px;margin:0;">Checklist interactivo para hoteles boutique, complejos termales y cabañas de Argentina.</p>
+    </div>
+
+    <section class="guide-card">
+      <h2>1. Configurá el Cerebro del Hotel (10 minutos)</h2>
+      <p>Entrá en <strong>App → Cerebro del Hotel</strong> y completá una sola vez los datos de tu propiedad. Esa información alimenta simultáneamente a WhatsApp, Instagram DM, Email y tu Micro-Web de reserva directa:</p>
+      <ul>
+        <li>Nombre, dirección, horarios de check-in/out y clave Wi-Fi para huéspedes.</li>
+        <li>Alias / CBU y % de seña (recomendado 30% en Argentina).</li>
+        <li>Categorías de habitaciones con <strong>Tarifa Directa</strong> y <strong>Tarifa Booking/OTA</strong> para que la IA muestre el ahorro exacto al huésped.</li>
+        <li>Guía turística local (ej. distancia a Termas, parques acuáticos y restaurantes recomendados).</li>
+      </ul>
+    </section>
+
+    <section class="guide-card">
+      <h2>2. Cargá tu Rack y Reglas de Temporada</h2>
+      <p>Desde <strong>Rack de Habitaciones</strong> podés bloquear reservas ya confirmadas y activar con 1 clic la regla vigente: <em>Tarifa Estándar</em>, <em>Finde Largo (+15%)</em> o <em>Promo 3×2 (-15%)</em>. Cada vez que ConserjerIA cotiza una fecha, verifica el rack en tiempo real para evitar overbooking.</p>
+    </section>
+
+    <section class="guide-card">
+      <h2>3. Probá tu Conserje con Consultas Reales</h2>
+      <p>Usá el botón <strong>+ Simular consulta entrante</strong> dentro de la Bandeja Omnicanal y probá estos escenarios típicos:</p>
+      <div class="prompt-chip"><span>"Hola! Tienen lugar para 2 adultos este finde cerca de las Termas?"</span><span class="tag tag-wa">WhatsApp</span></div>
+      <div class="prompt-chip"><span>"Solicito presupuesto para 2 adultos y 2 niños por 3 noches con Factura A."</span><span class="tag tag-mail">Email</span></div>
+      <div class="prompt-chip"><span>"Aceptan perrito chiquito? Qué hermosa la pileta 😍"</span><span class="tag tag-ig">Instagram DM</span></div>
+      <div class="prompt-chip"><span>"Queremos bloquear 6 habitaciones para 14 ejecutivos."</span><span class="tag tag-amber">Escalamiento</span></div>
+    </section>
+
+    <section class="guide-card">
+      <h2>4. Checklist de Puesta en Marcha</h2>
+      <label class="check-item"><input type="checkbox" /> Cargar habitaciones, fotos y tarifas directas vs. Booking en el Cerebro.</label>
+      <label class="check-item"><input type="checkbox" /> Poner el link de la Micro-Web de Reserva Directa en la bio de Instagram y perfil de Google Maps.</label>
+      <label class="check-item"><input type="checkbox" /> Activar los mensajes de Ciclo del Huésped (confirmación, pre-check-in 48h y pedido de reseña Google).</label>
+      <label class="check-item"><input type="checkbox" /> Conectar casilla reservas@, WhatsApp Business e Instagram DM vía n8n (LABStudio VPS) para tráfico real 24/7.</label>
+    </section>
+  </div>
+</body>
+</html>

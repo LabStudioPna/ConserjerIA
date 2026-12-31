@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vento Boutique Termal — Micro-Web de Reserva Directa | ConserjerIA</title>
+  <meta name="description" content="Demo de Micro-Web hotelera estilo boutique termal (María Grande, Entre Ríos) con motor de reserva directa sin comisiones y Conserje IA 24/7." />
+  <meta name="theme-color" content="#131C24" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .demo-banner {
+      background: var(--bg-ink);
+      color: var(--text-on-ink);
+      padding: 8px 16px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .demo-banner a { color: #E8C57B; font-weight: 700; text-decoration: underline; }
+
+    .hotel-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hotel-nav-inner {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hotel-logo {
+      font-family: var(--font-serif); font-size: 27px; letter-spacing: 0.02em; color: var(--text-primary);
+    }
+    .hotel-links { display: flex; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--text-secondary); }
+    .hotel-links a:hover { color: var(--text-primary); }
+
+    /* Hero Editorial */
+    .boutique-hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 0 64px;
+      background: #131C24;
+      color: #F7F4EE;
+      overflow: hidden;
+    }
+    .boutique-hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72;
+    }
+    .boutique-hero-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(19,28,36,0.28) 0%, rgba(19,28,36,0.82) 100%);
+    }
+    .boutique-hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .boutique-kicker {
+      font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #E8C57B; font-weight: 700; margin-bottom: 12px;
+    }
+    .boutique-hero h1 {
+      font-family: var(--font-serif); font-size: clamp(42px, 6vw, 72px); line-height: 1.02; font-weight: 400; margin: 0 0 14px;
+    }
+    .boutique-hero p { font-size: 17px; color: #DDE4EA; margin: 0 0 26px; max-width: 580px; }
+
+    /* Direct Booking Bar */
+    .booking-bar {
+      margin-top: -38px; position: relative; z-index: 10;
+      background: var(--bg-surface); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-lg);
+      display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: end;
+    }
+    .b-field label { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 5px; }
+    .b-field input, .b-field select {
+      width: 100%; border: 1px solid var(--border-default); background: var(--bg-canvas);
+      border-radius: 9px; padding: 10px 12px; font-size: 14px; font-weight: 600;
+    }
+
+    .b-section { padding: 72px 0; }
+    .b-section-alt { background: var(--bg-subtle); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+    .room-card {
+      background: var(--bg-surface); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+    }
+    .room-card img { width: 100%; height: 220px; object-fit: cover; }
+    .room-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .room-body h3 { font-family: var(--font-serif); font-size: 26px; margin: 0 0 4px; font-weight: 400; }
+    .room-specs { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+    .room-amenities { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .room-amenities span { font-size: 11.5px; background: var(--bg-canvas); border: 1px solid var(--border-subtle); padding: 3px 8px; border-radius: 999px; color: var(--text-secondary); }
+    .room-price-box { padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+    .room-ota { font-size: 12px; text-decoration: line-through; color: var(--text-muted); }
+    .room-direct { font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--accent-pine); }
+
+    .perks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .perk-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; }
+    .perk-box strong { display: block; font-size: 15px; margin-bottom: 6px; }
+    .perk-box p { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 9000; background: rgba(13,21,27,0.72);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 480px; background: var(--bg-surface); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto;
+    }
+
+    @media (max-width: 960px) {
+      .booking-bar { grid-template-columns: 1fr 1fr; }
+      .rooms-grid, .perks-grid { grid-template-columns: 1fr; }
+      .hotel-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span>✨ Vista pública generada por <strong>ConserjerIA</strong> · Sincronizada con tus tarifas y rack de la App.</span>
+    <a href="app.html">← Volver al Panel de Recepción IA</a>
+  </div>
+
+  <header class="hotel-nav">
+    <div class="container hotel-nav-inner">
+      <a href="#" class="hotel-logo" id="mwName">Vento Boutique Termal</a>
+      <nav class="hotel-links">
+        <a href="#habitaciones">Habitaciones</a>
+        <a href="#servicios">Servicios &amp; Termas</a>
+        <a href="#beneficios">Beneficios Directos</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <a href="#habitaciones" class="btn btn-primary btn-sm">Reservar directo</a>
+    </div>
+  </header>
+
+  <section class="boutique-hero">
+    <img class="boutique-hero-bg" src="hero-hotel.jpg" alt="Hotel Boutique Termal María Grande" />
+    <div class="boutique-hero-scrim"></div>
+    <div class="container boutique-hero-content">
+      <div class="boutique-kicker" id="mwTagline">RELAX · NATURALEZA · CONFORT</div>
+      <h1 id="mwHeadline">Escapate a María Grande y viví el descanso que merecés.</h1>
+      <p id="mwSub">Habitaciones amplias de 45 m², piscina con solárium y estacionamiento privado a 5 minutos de las Termas. Reservá directo sin comisiones y con atención 24/7 por Conserje IA.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#habitaciones" class="btn btn-brass btn-lg">Ver disponibilidad y tarifas</a>
+        <a href="#servicios" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.12);color:#FFF;border-color:rgba(255,255,255,0.35);">Conocer el hotel</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <form class="booking-bar" id="mwSearchForm">
+      <div class="b-field"><label for="mwIn">Llegada</label><input id="mwIn" type="date" required /></div>
+      <div class="b-field"><label for="mwOut">Salida</label><input id="mwOut" type="date" required /></div>
+      <div class="b-field">
+        <label for="mwAdults">Adultos</label>
+        <select id="mwAdults">
+          <option value="1">1 adulto</option>
+          <option value="2" selected>2 adultos</option>
+          <option value="3">3 adultos</option>
+          <option value="4">4 adultos</option>
+          <option value="5">5 adultos</option>
+        </select>
+      </div>
+      <div class="b-field">
+        <label for="mwKids">Niños</label>
+        <select id="mwKids">
+          <option value="0" selected>Sin niños</option>
+          <option value="1">1 niño</option>
+          <option value="2">2 niños</option>
+          <option value="3">3 niños</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Buscar disponibilidad</button>
+    </form>
+  </div>
+
+  <section class="b-section" id="habitaciones">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-brass);margin-bottom:8px;">Tarifa directa garantizada</div>
+          <h2 class="font-serif" style="font-size:clamp(32px,4vw,46px);margin:0;line-height:1.08;">Nuestras Habitaciones</h2>
+        </div>
+        <div id="mwAvailBanner" class="tag tag-pine" style="padding:7px 14px;font-size:13px;">Disponibilidad en vivo sincronizada con Recepción</div>
+      </div>
+
+      <div class="rooms-grid" id="mwRoomsGrid"></div>
+    </div>
+  </section>
+
+  <section class="b-section b-section-alt" id="servicios">
+    <div class="container">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-brass);margin-bottom:8px;">Experiencia &amp; Entorno</div>
+      <h2 class="font-serif" style="font-size:clamp(30px,3.8vw,44px);margin:0 0 8px;">Confort boutique cerca de las Termas.</h2>
+      <p style="color:var(--text-secondary);max-width:660px;margin:0;" id="mwLocalGuide"></p>
+
+      <div class="perks-grid">
+        <div class="perk-box">
+          <strong>🏊 Piscina &amp; Solárium</strong>
+          <p id="mwPoolInfo">Piscina al aire libre con solárium y reposeras en entorno natural.</p>
+        </div>
+        <div class="perk-box">
+          <strong>🚗 Estacionamiento Privado</strong>
+          <p id="mwParkingInfo">Cochera privada y segura sin cargo adicional para huéspedes.</p>
+        </div>
+        <div class="perk-box">
+          <strong>☕ Equipamiento Premium</strong>
+          <p>Cafetera Nespresso, pava eléctrica, frigobar, caja fuerte, TV satelital, telefonía IP y Wi-Fi de alta velocidad.</p>
+        </div>
+        <div class="perk-box">
+          <strong>♿ Accesibilidad &amp; Familias</strong>
+          <p id="mwAccessInfo">Rampa de acceso para sillas de ruedas, juegos infantiles y política pet-friendly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-section" id="beneficios">
+    <div class="container">
+      <div style="background:var(--bg-ink);color:var(--text-on-ink);border-radius:var(--radius-xl);padding:36px 32px;display:grid;grid-template-columns:1.2fr 0.8fr;gap:28px;align-items:center;">
+        <div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E8C57B;margin-bottom:8px;">¿Por qué reservar directo?</div>
+          <h2 class="font-serif" style="font-size:clamp(30px,3.6vw,44px);margin:0 0 14px;line-height:1.08;">Beneficios exclusivos que no encontrás en Booking.</h2>
+          <ul id="mwPerksList" style="list-style:none;padding:0;margin:0;display:grid;gap:10px;color:#C8D3DC;font-size:15px;"></ul>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(232,197,123,0.28);border-radius:var(--radius-lg);padding:22px;" id="ubicacion">
+          <strong style="display:block;font-size:16px;margin-bottom:10px;color:#E8C57B;">Contacto &amp; Ubicación Directa</strong>
+          <div style="font-size:14px;display:grid;gap:7px;color:#E2E8EE;" id="mwContactBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Booking Confirmation Modal -->
+  <div class="modal-bg" id="mwBookModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:20px;">Confirmar Reserva Directa</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="mwCloseModal">✕</button>
+      </div>
+      <div id="mwBookSummary" style="background:var(--accent-pine-soft);color:var(--accent-pine-ink);padding:12px;border-radius:10px;font-size:13px;margin-bottom:14px;"></div>
+      <form id="mwBookForm" style="display:grid;gap:10px;">
+        <div class="b-field"><label>Tu nombre y apellido</label><input id="mwGuestName" type="text" required placeholder="Ej: Carolina Morales" /></div>
+        <div class="b-field"><label>WhatsApp</label><input id="mwGuestPhone" type="text" required placeholder="+54 9 343 ..." /></div>
+        <div class="b-field"><label>Email</label><input id="mwGuestEmail" type="email" required placeholder="nombre@mail.com" /></div>
+        <div class="b-field"><label>Pedido especial (opcional)</label><input id="mwGuestNote" type="text" placeholder="Ej: Late check-out, practicuna, mascota..." /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Bloquear habitación y ver datos de seña →</button>
+      </form>
+      <div id="mwBookedResult" style="display:none;margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <script src="hotel-presets.js"></script>
+  <script src="concierge-ai.js"></script>
+  <script src="bot-widget.js" defer></script>
+  <script>
+    (function () {
+      const STATE_KEY = 'conserjeria_state_v1';
+      const AI = window.CONSERJERIA_AI;
+      let state;
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        state = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(window.CONSERJERIA_PRESETS.boutique_termal));
+      } catch (_) {
+        state = JSON.parse(JSON.stringify(window.CONSERJERIA_PRESETS.boutique_termal));
+      }
+
+      const h = state.hotel;
+      document.title = `${h.name} — Reserva Directa | ConserjerIA`;
+      document.getElementById('mwName').textContent = h.name;
+      document.getElementById('mwTagline').textContent = (h.tagline || 'RELAX · NATURALEZA · CONFORT').toUpperCase();
+      document.getElementById('mwHeadline').textContent = `Escapate a ${h.city.split(',')[0]} y descubrí la experiencia ${h.name}.`;
+      document.getElementById('mwLocalGuide').textContent = h.localGuide;
+      document.getElementById('mwPoolInfo').textContent = h.poolInfo;
+      document.getElementById('mwParkingInfo').textContent = h.parkingInfo;
+      document.getElementById('mwAccessInfo').textContent = `${h.accessibility} ${h.petsPolicy}`;
+      document.getElementById('mwPerksList').innerHTML = (h.directPerks || []).map((p) => `<li>✓ ${p}</li>`).join('');
+      document.getElementById('mwContactBox').innerHTML = `
+        <div>📍 ${h.address}</div>
+        <div>📞 ${h.phone}</div>
+        <div>✉️ ${h.email}</div>
+        <div>🕒 Check-in ${h.checkIn} hs · Check-out ${h.checkOut} hs</div>
+        <div>💳 Seña ${h.depositPct}% · Alias: <strong>${h.aliasCbu}</strong></div>
+      `;
+
+      const inEl = document.getElementById('mwIn');
+      const outEl = document.getElementById('mwOut');
+      inEl.value = window.conserjeriaIsoOffset(2);
+      outEl.value = window.conserjeriaIsoOffset(4);
+
+      let selectedBooking = null;
+
+      function nights() {
+        const d1 = new Date(inEl.value + 'T12:00:00');
+        const d2 = new Date(outEl.value + 'T12:00:00');
+        return Math.max(1, Math.round((d2 - d1) / 86400000));
+      }
+
+      function renderRooms() {
+        const ci = inEl.value;
+        const co = outEl.value;
+        const pax = Number(document.getElementById('mwAdults').value) + Number(document.getElementById('mwKids').value);
+        const n = nights();
+        const mult = AI.activeMultiplier(state);
+        const avail = AI.findAvailableRooms(state, ci, co, 1, null);
+
+        document.getElementById('mwAvailBanner').textContent =
+          `${avail.length} habitaciones libres del ${AI.formatShortDate(ci)} al ${AI.formatShortDate(co)} (${n} noches · ${pax} pax)`;
+
+        document.getElementById('mwRoomsGrid').innerHTML = (state.roomTypes || []).map((rt) => {
+          const freeRoom = avail.find((a) => a.type.id === rt.id);
+          const nightly = Math.round(rt.priceDirect * mult);
+          const otaNight = Math.round(rt.priceOta * mult);
+          const total = nightly * n;
+          const savings = Math.max(0, (otaNight - nightly) * n);
+          const fits = rt.capacity >= pax;
+          return `<article class="room-card">
+            <img src="${rt.image || 'room-king.jpg'}" alt="${rt.name}" />
+            <div class="room-body">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <span class="tag ${freeRoom ? 'tag-pine' : 'tag-danger'}">${freeRoom ? 'Disponible' : 'Completa esas fechas'}</span>
+                  <span style="font-size:12px;color:var(--text-muted);">${rt.sizeM2} m² · Hasta ${rt.capacity} pax</span>
+                </div>
+                <h3>${rt.name}</h3>
+                <div class="room-specs">${rt.bed} · ${rt.view}</div>
+                <div class="room-amenities">${(rt.amenities || []).slice(0, 6).map((a) => `<span>${a}</span>`).join('')}</div>
+              </div>
+              <div>
+                <div class="room-price-box">
+                  <div>
+                    <div class="room-ota">Booking: ${AI.formatARS(otaNight)}/noche</div>
+                    <div class="room-direct">${AI.formatARS(nightly)}<small style="font-size:12px;font-weight:600;color:var(--text-muted);">/noche</small></div>
+                    <div style="font-size:11.5px;color:var(--accent-brass-ink);font-weight:700;">Total ${n} noches: ${AI.formatARS(total)} (ahorrás ${AI.formatARS(savings)})</div>
+                  </div>
+                </div>
+                <button type="button" class="btn ${freeRoom ? 'btn-primary' : 'btn-outline'}" style="width:100%;margin-top:12px;"
+                  data-book-type="${rt.id}" data-book-room="${freeRoom ? freeRoom.room.number : ''}" ${!freeRoom ? 'disabled' : ''}>
+                  ${!freeRoom ? 'Sin lugar esas fechas' : (!fits ? `Reservar (máx ${rt.capacity} pax)` : 'Reservar directo sin comisión →')}
+                </button>
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      document.getElementById('mwSearchForm').addEventListener('submit', (e) => { e.preventDefault(); renderRooms(); });
+      ['mwIn', 'mwOut', 'mwAdults', 'mwKids'].forEach((id) => document.getElementById(id).addEventListener('change', renderRooms));
+
+      document.getElementById('mwRoomsGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-book-type]');
+        if (!btn || btn.disabled) return;
+        const rt = state.roomTypes.find((x) => x.id === btn.dataset.bookType);
+        const n = nights();
+        const total = Math.round(rt.priceDirect * AI.activeMultiplier(state) * n);
+        const deposit = Math.round(total * ((h.depositPct || 30) / 100));
+        selectedBooking = { rt, roomNumber: btn.dataset.bookRoom, ci: inEl.value, co: outEl.value, n, total, deposit };
+
+        document.getElementById('mwBookSummary').innerHTML =
+          `<strong>${rt.name}</strong> (Hab. ${selectedBooking.roomNumber}) · ${AI.formatShortDate(inEl.value)} → ${AI.formatShortDate(outEl.value)} (${n} noches)<br>` +
+          `Total directo: <strong>${AI.formatARS(total)}</strong> · Seña ${h.depositPct}%: <strong>${AI.formatARS(deposit)}</strong>`;
+        document.getElementById('mwBookForm').style.display = 'grid';
+        document.getElementById('mwBookedResult').style.display = 'none';
+        document.getElementById('mwBookModal').classList.add('open');
+      });
+
+      document.getElementById('mwCloseModal').addEventListener('click', () => document.getElementById('mwBookModal').classList.remove('open'));
+
+      document.getElementById('mwBookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!selectedBooking) return;
+        const code = 'WEB-' + Date.now().toString().slice(-4);
+        const guestName = document.getElementById('mwGuestName').value.trim();
+        const guestPhone = document.getElementById('mwGuestPhone').value.trim();
+        const guestEmail = document.getElementById('mwGuestEmail').value.trim();
+        const notes = document.getElementById('mwGuestNote').value.trim();
+
+        state.reservations.unshift({
+          id: code,
+          guestName,
+          guestPhone,
+          guestEmail,
+          channel: 'web',
+          roomNumber: selectedBooking.roomNumber,
+          typeId: selectedBooking.rt.id,
+          checkIn: selectedBooking.ci,
+          checkOut: selectedBooking.co,
+          adults: Number(document.getElementById('mwAdults').value),
+          children: Number(document.getElementById('mwKids').value),
+          total: selectedBooking.total,
+          depositPaid: 0,
+          status: 'prereserva',
+          notes: notes || 'Pre-reserva directa desde Micro-Web'
+        });
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
+
+        const waMsg = encodeURIComponent(`Hola ${h.name}! Acabo de hacer la pre-reserva ${code} en la web (${selectedBooking.rt.name}, del ${selectedBooking.ci} al ${selectedBooking.co}) por ${AI.formatARS(selectedBooking.total)}. Envío el comprobante de seña de ${AI.formatARS(selectedBooking.deposit)} al Alias ${h.aliasCbu}.`);
+        document.getElementById('mwBookForm').style.display = 'none';
+        const resBox = document.getElementById('mwBookedResult');
+        resBox.style.display = 'block';
+        resBox.innerHTML = `
+          <div style="background:var(--bg-canvas);padding:16px;border-radius:12px;border:1px solid var(--border-default);">
+            <strong style="font-size:16px;color:var(--accent-pine);">✓ ¡Habitación pre-bloqueada! Código ${code}</strong>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:8px 0 12px;">
+              Ya aparece en el Rack de <strong>ConserjerIA</strong>. Para confirmar definitivamente transferí la seña de <strong>${AI.formatARS(selectedBooking.deposit)}</strong> al Alias <strong><code>${h.aliasCbu}</code></strong> y enviá el comprobante por WhatsApp.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="https://wa.me/${h.whatsapp}?text=${waMsg}" target="_blank" rel="noopener">💬 Enviar comprobante por WhatsApp</a>
+              <a class="btn btn-outline btn-sm" href="app.html">Ver en el Rack de la App →</a>
+            </div>
+          </div>
+        `;
+        renderRooms();
+      });
+
+      renderRooms();
+    })();
+  </script>
+</body>
+</html>

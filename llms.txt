@@ -1,0 +1,8 @@
+# ConserjerIA — LABStudioPna
+> Plataforma SaaS PWA de recepción e inteligencia artificial omnicanal (Email, WhatsApp e Instagram DM) y reservas directas para hoteles boutique, hoteles termales, apart hoteles y complejos de cabañas de Argentina.
+
+- Sitio principal: https://labstudiopna.github.io/ConserjerIA/
+- App PWA: https://labstudiopna.github.io/ConserjerIA/app.html
+- Micro-Web Demo Hotel Boutique: https://labstudiopna.github.io/ConserjerIA/hotel-demo.html
+- Guía de implementación: https://labstudiopna.github.io/ConserjerIA/guia-completa.html
+- Planes: Plan Hotel USD 39/mes · Pack Trimestral USD 99 (3 meses) · Cadena/Multi-propiedad USD 79/mes. 5 días gratis sin tarjeta, 0% comisiones por reserva.

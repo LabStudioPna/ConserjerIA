@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConserjerIA App — Recepción IA Omnicanal &amp; Rack de Habitaciones</title>
+  <meta name="theme-color" content="#131C24" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="app.css" />
+  <script src="tracker.js" defer></script>
+  <script>
+    (function () {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      }
+      try {
+        if (localStorage.getItem('conserjeria_theme_v1') === 'night') {
+          document.documentElement.setAttribute('data-theme', 'night');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="app-body">
+  <header class="app-topbar">
+    <div class="app-brand">
+      <a href="index.html" title="Volver al inicio"><img src="icon.svg" alt="ConserjerIA" /></a>
+      <div class="app-brand-txt">
+        <strong id="topHotelName">Vento Boutique Termal</strong>
+        <small id="topHotelCity">María Grande, Entre Ríos · ConserjerIA</small>
+      </div>
+    </div>
+
+    <div class="app-top-controls">
+      <select id="presetSelect" class="preset-select" aria-label="Cambiar preset de alojamiento">
+        <option value="boutique_termal">🏨 Boutique Termal (Estilo Vento)</option>
+        <option value="cabanas_termas">🏡 Complejo de Cabañas</option>
+        <option value="posada_urbana">🏢 Apart Hotel Urbano</option>
+      </select>
+
+      <button type="button" id="autopilotToggle" class="autopilot-pill on" title="Alternar Piloto Automático vs Copiloto">
+        <span class="ap-dot"></span>
+        <span id="autopilotLabel">Piloto IA ON</span>
+      </button>
+
+      <a href="hotel-demo.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm hide-sm">Ver Micro-Web ↗</a>
+      <button type="button" id="appThemeBtn" class="btn btn-ghost btn-sm" aria-label="Modo Recepción Nocturna">🌙</button>
+      <button type="button" data-open-plans class="btn btn-brass btn-sm hide-sm">Planes USD 39</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <nav class="side-nav" aria-label="Módulos de ConserjerIA">
+        <button type="button" class="side-btn active" data-view="inbox">
+          <span class="side-btn-left">📥 Bandeja Omnicanal</span>
+          <span class="side-count" id="navInboxCount">3</span>
+        </button>
+        <button type="button" class="side-btn" data-view="rack">
+          <span class="side-btn-left">🛏️ Rack Habitaciones</span>
+          <span class="side-count" id="navRackCount">8</span>
+        </button>
+        <button type="button" class="side-btn" data-view="reservas">
+          <span class="side-btn-left">📋 Reservas &amp; Señas</span>
+          <span class="side-count" id="navResCount">5</span>
+        </button>
+        <button type="button" class="side-btn" data-view="ciclo">
+          <span class="side-btn-left">✨ Ciclo Huésped</span>
+        </button>
+        <button type="button" class="side-btn" data-view="cerebro">
+          <span class="side-btn-left">🧠 Cerebro del Hotel</span>
+        </button>
+        <button type="button" class="side-btn" data-view="metricas">
+          <span class="side-btn-left">📊 Tablero &amp; Ahorro</span>
+        </button>
+      </nav>
+
+      <div class="side-footer-card">
+        <strong>Micro-Web de Reserva Directa</strong>
+        Sincronizada con tus tarifas y habitaciones actuales.
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+          <a href="hotel-demo.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">Abrir Web</a>
+          <a href="guia-completa.html" class="btn btn-outline btn-sm">Guía</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <!-- 1. INBOX OMNICANAL -->
+      <section class="view-section active" id="view-inbox">
+        <div class="view-header">
+          <div>
+            <h1>Bandeja Omnicanal IA</h1>
+            <p>Email, WhatsApp e Instagram DM unificados con cotización en vivo sobre tu rack real.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSimulateIncoming">+ Simular consulta entrante</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnNewReservationFromInbox">+ Nueva reserva</button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="inboxFilters">
+          <button type="button" class="chip active" data-ch="all">Todos los canales</button>
+          <button type="button" class="chip" data-ch="whatsapp">💬 WhatsApp</button>
+          <button type="button" class="chip" data-ch="email">✉️ Email</button>
+          <button type="button" class="chip" data-ch="instagram">📸 Instagram DM</button>
+          <button type="button" class="chip" data-ch="escalated">⚠️ Escalados a Humano</button>
+        </div>
+
+        <div class="inbox-grid">
+          <div class="inbox-list" id="inboxList"></div>
+          <div class="inbox-thread-panel" id="inboxThreadPanel"></div>
+        </div>
+      </section>
+
+      <!-- 2. RACK HABITACIONES -->
+      <section class="view-section" id="view-rack">
+        <div class="view-header">
+          <div>
+            <h1>Rack Visual de Habitaciones</h1>
+            <p>Calendario de 10 días sin overbooking. Tocá una celda libre para reservar o una estadía para gestionar check-in y voucher.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRackNewRes">+ Bloquear / Reservar</button>
+          </div>
+        </div>
+
+        <div class="panel panel-pad" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:13.5px;">Regla de Temporada Activa (impacta en IA + Micro-Web):</strong>
+            <div style="font-size:12px;color:var(--text-muted);">Cambiá de tarifa base a finde largo o promo 3×2 en 1 clic.</div>
+          </div>
+          <div class="filter-row" style="margin:0;" id="seasonSelector"></div>
+        </div>
+
+        <div class="rack-wrap" id="rackContainer"></div>
+
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--text-secondary);">
+          <span><strong style="color:var(--accent-pine);">■</strong> Confirmada (seña recibida)</span>
+          <span><strong style="color:var(--accent-brass);">■</strong> Check-in en casa</span>
+          <span><strong style="color:var(--accent-amber-ink);">■</strong> Pre-reserva (esperando seña 30%)</span>
+        </div>
+      </section>
+
+      <!-- 3. RESERVAS & SEÑAS -->
+      <section class="view-section" id="view-reservas">
+        <div class="view-header">
+          <div>
+            <h1>Reservas, Señas &amp; Vouchers</h1>
+            <p>Seguimiento de pagos por Alias/Mercado Pago y emisión de vouchers directos por WhatsApp.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Exportar CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnResNew">+ Nueva reserva</button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="resFilters">
+          <button type="button" class="chip active" data-status="all">Todas</button>
+          <button type="button" class="chip" data-status="prereserva">Pre-reserva (sin seña)</button>
+          <button type="button" class="chip" data-status="confirmada">Confirmadas</button>
+          <button type="button" class="chip" data-status="checkin">Check-in activo</button>
+          <button type="button" class="chip" data-status="cancelada">Canceladas</button>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Código / Huésped</th>
+                <th>Canal</th>
+                <th>Habitación</th>
+                <th>Estadía</th>
+                <th>Total / Seña</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="reservationsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. CICLO DEL HUÉSPED -->
+      <section class="view-section" id="view-ciclo">
+        <div class="view-header">
+          <div>
+            <h1>Ciclo Automático del Huésped</h1>
+            <p>Mensajes proactivos desde que seña hasta que deja su reseña 5★ en Google Maps.</p>
+          </div>
+        </div>
+        <div class="lifecycle-grid" id="lifecycleGrid"></div>
+      </section>
+
+      <!-- 5. CEREBRO DEL HOTEL -->
+      <section class="view-section" id="view-cerebro">
+        <div class="view-header">
+          <div>
+            <h1>Cerebro del Hotel &amp; Tarifas</h1>
+            <p>Una sola fuente de verdad: todo lo que editás acá actualiza al instante las respuestas IA de Mail, WhatsApp, IG y tu Micro-Web.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveBrain">Guardar cambios</button>
+        </div>
+
+        <div class="panel panel-pad" style="margin-bottom:18px;">
+          <h3 style="margin:0 0 14px;font-size:16px;">Datos del Alojamiento &amp; Políticas</h3>
+          <form id="brainForm" class="form-grid">
+            <div class="field"><label for="hName">Nombre del Hotel / Complejo</label><input id="hName" type="text" /></div>
+            <div class="field"><label for="hTagline">Lema / Eslogan Boutique</label><input id="hTagline" type="text" /></div>
+            <div class="field"><label for="hCity">Ciudad y Provincia</label><input id="hCity" type="text" /></div>
+            <div class="field"><label for="hAddress">Dirección</label><input id="hAddress" type="text" /></div>
+            <div class="field"><label for="hPhone">Teléfono / WhatsApp Recepción</label><input id="hPhone" type="text" /></div>
+            <div class="field"><label for="hEmail">Email de Reservas</label><input id="hEmail" type="email" /></div>
+            <div class="field"><label for="hAlias">Alias / CBU para Señas</label><input id="hAlias" type="text" /></div>
+            <div class="field"><label for="hDepositPct">% de Seña solicitada</label><input id="hDepositPct" type="number" min="10" max="100" /></div>
+            <div class="field"><label for="hCheckIn">Horario Check-in</label><input id="hCheckIn" type="text" /></div>
+            <div class="field"><label for="hCheckOut">Horario Check-out</label><input id="hCheckOut" type="text" /></div>
+            <div class="field full"><label for="hLocalGuide">Guía Turística Local (Termas, Paseos, Gastronomía)</label><textarea id="hLocalGuide"></textarea></div>
+            <div class="field full"><label for="hPets">Política de Mascotas &amp; Familias</label><textarea id="hPets"></textarea></div>
+            <div class="field full"><label for="hPool">Piscina, Cochera y Servicios Destacados</label><textarea id="hPool"></textarea></div>
+          </form>
+        </div>
+
+        <div class="panel panel-pad" style="margin-bottom:18px;">
+          <h3 style="margin:0 0 12px;font-size:16px;">Categorías de Habitaciones &amp; Tarifas Directas vs. OTA</h3>
+          <div id="roomTypesEditor"></div>
+        </div>
+
+        <div class="panel panel-pad">
+          <h3 style="margin:0 0 6px;font-size:16px;">Integración de Canales Reales (Preparado para n8n)</h3>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">
+            ConserjerIA opera 100% offline/local para pruebas y gestión diaria. Cuando actives tu conexión en n8n (LABStudio VPS), estos son los webhooks listos para recibir tráfico real:
+          </p>
+          <div class="form-grid">
+            <div class="field"><label>Webhook Email IMAP/SMTP</label><input type="text" readonly value="https://vps-6064485-x.dattaweb.com/webhook/conserjeria-email" /></div>
+            <div class="field"><label>Webhook WhatsApp + Instagram DM</label><input type="text" readonly value="https://vps-6064485-x.dattaweb.com/webhook/conserjeria-social" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MÉTRICAS & AHORRO OTA -->
+      <section class="view-section" id="view-metricas">
+        <div class="view-header">
+          <div>
+            <h1>Tablero Hotelero &amp; Ahorro OTA</h1>
+            <p>Indicadores reales calculados sobre tus reservas activas y consultas atendidas por IA.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="metricsKpis"></div>
+
+        <div class="form-grid">
+          <div class="panel panel-pad">
+            <h3 style="margin:0 0 14px;font-size:16px;">Distribución de Reservas por Canal</h3>
+            <div id="channelBars"></div>
+          </div>
+          <div class="panel panel-pad">
+            <h3 style="margin:0 0 14px;font-size:16px;">Resumen Operativo del Conserje IA</h3>
+            <div id="aiSummaryStats" style="font-size:13.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button type="button" class="mob-btn active" data-view="inbox"><span>📥</span><span>Inbox</span></button>
+    <button type="button" class="mob-btn" data-view="rack"><span>🛏️</span><span>Rack</span></button>
+    <button type="button" class="mob-btn" data-view="reservas"><span>📋</span><span>Reservas</span></button>
+    <button type="button" class="mob-btn" data-view="ciclo"><span>✨</span><span>Ciclo</span></button>
+    <button type="button" class="mob-btn" data-view="cerebro"><span>🧠</span><span>Cerebro</span></button>
+    <button type="button" class="mob-btn" data-view="metricas"><span>📊</span><span>KPIs</span></button>
+  </nav>
+
+  <!-- Modal: Simular Consulta Entrante -->
+  <div class="modal-backdrop" id="modalSimulate">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Simular Consulta Entrante</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modalSimulate">✕</button>
+      </div>
+      <form id="simIncomingForm" class="form-grid">
+        <div class="field">
+          <label for="simInChannel">Canal</label>
+          <select id="simInChannel">
+            <option value="whatsapp">💬 WhatsApp Business</option>
+            <option value="email">✉️ Email (reservas@)</option>
+            <option value="instagram">📸 Instagram DM</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="simInGuest">Nombre o @usuario</label>
+          <input id="simInGuest" type="text" value="Julián Paredes" required />
+        </div>
+        <div class="field full">
+          <label for="simInContact">Teléfono / Email</label>
+          <input id="simInContact" type="text" value="+54 9 343 522-1840" />
+        </div>
+        <div class="field full">
+          <label for="simInText">Mensaje del huésped</label>
+          <textarea id="simInText" required>Hola! Tienen habitación disponible para 4 personas entrando pasado mañana por 2 noches? Queremos ir a las Termas de María Grande.</textarea>
+        </div>
+        <div class="field full" style="flex-direction:row;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="modalSimulate">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Recibir y procesar con IA →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Nueva Reserva -->
+  <div class="modal-backdrop" id="modalReservation">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Nueva Reserva Directa</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modalReservation">✕</button>
+      </div>
+      <form id="newResForm" class="form-grid">
+        <div class="field"><label for="resGuestName">Nombre del huésped</label><input id="resGuestName" type="text" required /></div>
+        <div class="field">
+          <label for="resChannel">Canal origen</label>
+          <select id="resChannel">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">Email</option>
+            <option value="instagram">Instagram DM</option>
+            <option value="web">Micro-Web Directa</option>
+          </select>
+        </div>
+        <div class="field"><label for="resPhone">WhatsApp / Teléfono</label><input id="resPhone" type="text" placeholder="+54 9 ..." /></div>
+        <div class="field"><label for="resEmail">Email</label><input id="resEmail" type="email" placeholder="cliente@mail.com" /></div>
+        <div class="field"><label for="resCheckIn">Check-in</label><input id="resCheckIn" type="date" required /></div>
+        <div class="field"><label for="resCheckOut">Check-out</label><input id="resCheckOut" type="date" required /></div>
+        <div class="field"><label for="resRoom">Habitación</label><select id="resRoom"></select></div>
+        <div class="field">
+          <label for="resStatus">Estado inicial</label>
+          <select id="resStatus">
+            <option value="prereserva">Pre-reserva (esperando seña)</option>
+            <option value="confirmada">Confirmada (seña 30% paga)</option>
+            <option value="checkin">Check-in inmediato</option>
+          </select>
+        </div>
+        <div class="field"><label for="resAdults">Adultos</label><input id="resAdults" type="number" min="1" max="8" value="2" /></div>
+        <div class="field"><label for="resChildren">Niños</label><input id="resChildren" type="number" min="0" max="6" value="0" /></div>
+        <div class="field full"><label for="resNotes">Notas / pedidos especiales</label><input id="resNotes" type="text" placeholder="Ej: Practicuna, Factura A, late check-out..." /></div>
+        <div class="field full" id="resPricePreview" style="padding:10px 12px;border-radius:9px;background:var(--accent-pine-soft);color:var(--accent-pine-ink);font-size:13px;font-weight:700;"></div>
+        <div class="field full" style="flex-direction:row;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal="modalReservation">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Confirmar en el Rack</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Detalle Reserva / Voucher -->
+  <div class="modal-backdrop" id="modalDetail">
+    <div class="modal-card" id="modalDetailBody"></div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="hotel-presets.js"></script>
+  <script src="concierge-ai.js"></script>
+  <script src="saas-gate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConserjerIA — Recepción IA Omnicanal (Mail, WhatsApp e Instagram) y Reservas Directas para Hoteles</title>
+  <meta name="description" content="Plataforma SaaS PWA de Conserjería con Inteligencia Artificial para hoteles boutique, termales y cabañas de Argentina. Responde consultas por Email, WhatsApp e Instagram DM 24/7, gestiona habitaciones sin overbooking y cobra señas sin comisiones OTA." />
+  <meta name="theme-color" content="#131C24" />
+  <meta property="og:title" content="ConserjerIA — Tu recepción hotelera 24/7 en Mail, WhatsApp e Instagram" />
+  <meta property="og:description" content="Cotizá al instante, bloqueá habitaciones en el rack y cobrá señas directas sin pagar 17% a Booking. 5 días gratis sin tarjeta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://labstudiopna.github.io/ConserjerIA/" />
+  <meta property="og:image" content="https://labstudiopna.github.io/ConserjerIA/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://labstudiopna.github.io/ConserjerIA/" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="landing.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ConserjerIA",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Android, iOS, Windows, macOS",
+    "description": "Plataforma SaaS PWA de recepción e inteligencia artificial omnicanal (Email, WhatsApp, Instagram DM) y reservas directas para hoteles boutique, complejos de cabañas y apart hoteles.",
+    "offers": [
+      { "@type": "Offer", "name": "Plan Hotel", "price": "39", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pack Trimestral", "price": "99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Cadena / Multi-Propiedad", "price": "79", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <script src="tracker.js" defer></script>
+  <script>
+    (function () {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      }
+      try {
+        if (localStorage.getItem('conserjeria_theme_v1') === 'night') {
+          document.documentElement.setAttribute('data-theme', 'night');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-lockup">
+        <img src="icon.svg" alt="ConserjerIA" />
+        <span>Conserjer<em>IA</em></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#demo">Probar Conserje IA</a>
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            Producto <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-drop-menu" role="menu">
+            <a href="#funciones" role="menuitem"><strong>Bandeja &amp; Rack PMS</strong><span>Email, WhatsApp, Instagram y habitaciones</span></a>
+            <a href="#microweb" role="menuitem"><strong>Micro-Web estilo Vento</strong><span>Sitio de reserva directa sin comisiones</span></a>
+            <a href="#ahorro" role="menuitem"><strong>Calculadora de Ahorro OTA</strong><span>Cuánto dejás de pagar a Booking</span></a>
+            <a href="guia-completa.html" role="menuitem"><strong>Guía de implementación</strong><span>Poné tu hotel en piloto automático</span></a>
+            <a href="terminos.html" role="menuitem"><strong>Términos y privacidad</strong><span>Seguridad y protección de datos</span></a>
+          </div>
+        </div>
+        <a href="hotel-demo.html">Demo Hotel Boutique</a>
+        <a href="#precios">Precios</a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" id="landingThemeToggle" class="theme-toggle-btn" aria-label="Cambiar entre modo día y recepción nocturna">
+          <span id="landingThemeIcon">🌙</span>
+          <span id="landingThemeLabel">Recepción Nocturna</span>
+        </button>
+        <a href="app.html" class="btn btn-primary btn-sm nav-cta-btn">Abrir app gratis</a>
+        <button type="button" id="landingHamburger" class="header-hamburger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="landing-mobile-drawer" id="landingMobileDrawer">
+    <a href="#demo">Probar Conserje IA</a>
+    <a href="#funciones">Funciones hoteleras</a>
+    <a href="hotel-demo.html">Ver micro-web estilo Vento</a>
+    <a href="#ahorro">Calculadora ahorro Booking</a>
+    <a href="#precios">Precios USD / ARS</a>
+    <a href="guia-completa.html">Guía completa</a>
+    <a href="app.html" class="btn btn-primary">Abrir Recepción IA gratis →</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">LABStudio Hospitality · Hoteles Boutique, Termales &amp; Cabañas</div>
+          <h1>Tu recepción responde <em>Mail, WhatsApp e Instagram</em> 24/7 y reserva sola.</h1>
+          <p class="hero-lead">
+            Ningún huésped que consulta a las 23 hs por un fin de semana largo vuelve a irse a la competencia. ConserjerIA lee correos y mensajes, verifica tu rack real, cotiza tarifa directa con seña y bloquea la habitación sin pagar comisiones a portales.
+          </p>
+          <div class="hero-actions">
+            <a href="app.html" class="btn btn-primary btn-lg">Abrir Recepción IA gratis →</a>
+            <a href="hotel-demo.html" class="btn btn-outline btn-lg">Ver micro-web estilo Vento</a>
+          </div>
+          <div class="hero-proof">
+            <div>
+              <strong>&lt; 3 seg</strong>
+              <span>Respuesta 24/7 en 3 canales</span>
+            </div>
+            <div>
+              <strong>0% OTA</strong>
+              <span>Seña directa Alias / Mercado Pago</span>
+            </div>
+            <div>
+              <strong>5 días</strong>
+              <span>Prueba completa sin tarjeta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="hero-hotel.jpg" alt="Hotel boutique termal con piscina y arquitectura moderna" />
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-top">
+              <span class="tag tag-wa">WhatsApp · 23:14 hs</span>
+              <span>Reserva cerrada en 42s</span>
+            </div>
+            <p><strong>Habitación KING (2 noches · Termas)</strong> bloqueada para Valeria B. Seña 30% enviada por Alias. Ahorro frente a Booking: <strong>$70.000</strong>.</p>
+            <div class="hero-float-meta">
+              <span>✓ Rack actualizado · Hab. 102</span>
+              <span>Piloto Automático</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Omnichannel Simulator -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Simulador en vivo · Base Hotel Boutique María Grande</div>
+          <h2>Probá cómo atiende en WhatsApp, Instagram DM y Email.</h2>
+          <p>Elegí un canal y escribí como un huésped real. ConserjerIA revisa habitaciones libres, aplica tarifas directas y detecta cuándo escalar a recepción humana.</p>
+        </div>
+
+        <div class="sim-shell">
+          <aside class="sim-sidebar">
+            <div>
+              <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px;">Canal entrante</div>
+              <div class="sim-channel-tabs">
+                <button type="button" class="sim-ch-btn active" data-channel="whatsapp">WhatsApp</button>
+                <button type="button" class="sim-ch-btn" data-channel="instagram">Instagram</button>
+                <button type="button" class="sim-ch-btn" data-channel="email">Email</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:8px;">Consultas frecuentes para probar</div>
+              <div class="sim-prompts">
+                <button type="button" class="sim-prompt-btn" data-channel="email" data-prompt="Estimados, necesito presupuesto para 2 adultos y 2 niños por 3 noches, con pileta, cochera y Factura A.">
+                  <small>✉️ Mail familiar + Factura A</small>
+                  Presupuesto formal 4 pax · 3 noches
+                </button>
+                <button type="button" class="sim-prompt-btn" data-channel="instagram" data-prompt="Hola!! Qué linda la pileta 😍 aceptan perrito chiquito? Tienen habitación para el próximo finde?">
+                  <small>📸 Instagram DM desde reel</small>
+                  Consulta mascotas + disponibilidad finde
+                </button>
+                <button type="button" class="sim-prompt-btn" data-channel="whatsapp" data-prompt="Dale confirmame la reserva, ya transfiero la seña al alias.">
+                  <small>💬 WhatsApp · Cierre con seña</small>
+                  Pre-bloqueo + envío de Alias / Mercado Pago
+                </button>
+                <button type="button" class="sim-prompt-btn" data-channel="email" data-prompt="Necesitamos bloquear 6 habitaciones para un encuentro empresarial de 14 personas el mes próximo.">
+                  <small>⚠️ Escalamiento inteligente</small>
+                  Grupo corporativo 14 pax → deriva a gerencia
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="sim-main">
+            <div class="sim-topbar">
+              <div>
+                <strong style="font-size:14.5px;">Vento Boutique Termal (Demo María Grande)</strong>
+                <div style="font-size:12px;color:var(--text-muted);">Un mismo cerebro y una misma tarifa en los 3 canales</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span id="simChannelBadge" class="tag tag-wa">WhatsApp Business</span>
+                <span id="simIntentBadge" class="tag tag-pine">Cotización directa</span>
+              </div>
+            </div>
+
+            <div class="sim-thread" id="simThread"></div>
+
+            <form class="sim-composer" id="simForm">
+              <input id="simInput" type="text" placeholder="Escribí una consulta de huésped (ej: 3 noches para 4 personas cerca de las termas)..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm">Probar respuesta</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Modules -->
+    <section class="section" id="funciones">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Seis módulos integrados en una sola PWA</div>
+          <h2>Todo lo que hoy te roba horas en recepción, resuelto en piloto automático.</h2>
+          <p>Diseñado para hoteles boutique, complejos termales y cabañas de Argentina: funciona incluso si se corta internet en recepción y se instala como app en celular o PC.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">01 / EMAIL INTELIGENTE</div>
+            <h3>Recepción y respuesta de correos</h3>
+            <p>Lee consultas en tu casilla <code>reservas@</code>, identifica fechas, adultos, niños y pedidos especiales (practicuna, Factura A) y envía presupuestos elegantes con tarifa directa al instante.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">02 / WHATSAPP + INSTAGRAM DM</div>
+            <h3>Un solo inbox omnicanal 24/7</h3>
+            <p>Respondé DMs desde reels, historias y WhatsApp con el tono cálido de tu hotel. Modo Piloto Automático de noche o Copiloto con aprobación en 1 clic durante el día.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03 / RACK VISUAL SIN OVERBOOKING</div>
+            <h3>Calendario de habitaciones en vivo</h3>
+            <p>Cada reserva confirmada por IA bloquea la habitación en el rack visual (Disponible, Pre-reserva, Confirmada, Check-in, Limpieza). Reglas por temporada y fines de semana largos.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">04 / SEÑAS ARGENTINA</div>
+            <h3>Cobro por Alias/CBU y Mercado Pago</h3>
+            <p>Calcula automáticamente el 30% de seña, envía tu Alias o link de Mercado Pago y emite el voucher digital con mapa, horario de check-in y clave Wi-Fi al confirmarse el pago.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">05 / CICLO DEL HUÉSPED</div>
+            <h3>Pre-check-in y más reseñas 5★</h3>
+            <p>48 hs antes pide foto de DNI para check-in express, durante la estadía recomienda Termas y gastronomía local, y 24 hs después invita a dejar reseña en Google Maps.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">06 / ESCALAMIENTO HUMANO</div>
+            <h3>La IA hace el 85%, vos el VIP</h3>
+            <p>Ante grupos grandes, eventos corporativos o cualquier reclamo, ConserjerIA frena el piloto automático y alerta a recepción/gerencia con el resumen completo del caso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vento Style Micro-web Showcase -->
+    <section class="section section-alt" id="microweb">
+      <div class="container">
+        <div class="vento-showcase">
+          <div>
+            <div class="section-kicker">Incluido en tu suscripción · Inspirado en Vento Hotel María Grande</div>
+            <h2 class="font-serif" style="font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:0 0 12px;">Tu propia Micro-Web boutique de reserva directa, sin WordPress lento.</h2>
+            <p style="color:var(--text-secondary);font-size:15.5px;margin:0;">
+              Tomamos lo mejor de los hoteles boutique modernos (estética calma, habitaciones King, Queen y Familiar, beneficios directos) y le sumamos buscador en vivo con tarifa comparada vs. Booking y Conserje IA integrado.
+            </p>
+            <ul class="check-list">
+              <li>Lista para poner en el link de la bio de Instagram y Google Maps.</li>
+              <li>Muestra ahorro directo real (15–20% menos que OTAs) y beneficios de cortesía.</li>
+              <li>Permite reservar en 3 clics o continuar la charla por WhatsApp con el resumen precargado.</li>
+              <li>Sincronizada con las habitaciones, fotos y tarifas que cargás en ConserjerIA.</li>
+            </ul>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="hotel-demo.html" class="btn btn-brass">Explorar Micro-Web Demo →</a>
+              <a href="app.html" class="btn btn-outline">Editar desde la App</a>
+            </div>
+          </div>
+
+          <div class="vento-gallery">
+            <img src="hero-hotel.jpg" alt="Fachada y piscina de hotel boutique termal" />
+            <img src="room-king.jpg" alt="Habitación King boutique con luz natural y Nespresso" />
+            <img src="room-queen.jpg" alt="Habitación Queen Doble con balcón al jardín" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTA Commission Calculator -->
+    <section class="section" id="ahorro">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Números reales para dueños de hoteles y cabañas</div>
+          <h2>Calculá cuánto dejás en comisiones de Booking y portales cada año.</h2>
+          <p>Pasando solo una parte de tus consultas de Instagram, Mail y WhatsApp a reserva directa con ConserjerIA, el sistema se paga solo con 1 noche al mes.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calcRooms">Cantidad de habitaciones / cabañas</label>
+                <output id="calcRoomsOut">14 hab.</output>
+              </div>
+              <input id="calcRooms" type="range" min="4" max="60" value="14" />
+            </div>
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calcRate">Tarifa promedio por noche (ARS)</label>
+                <output id="calcRateOut">$190.000/noche</output>
+              </div>
+              <input id="calcRate" type="range" min="60000" max="450000" step="10000" value="190000" />
+            </div>
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calcOta">% de reservas actuales por OTAs (Booking / Despegar)</label>
+                <output id="calcOtaOut">45%</output>
+              </div>
+              <input id="calcOta" type="range" min="15" max="85" step="5" value="45" />
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A9B7C4;">Ahorro anual estimado en comisiones</div>
+              <div class="calc-big" id="calcYearlySavings">$0</div>
+              <div style="font-size:13.5px;color:#A9B7C4;">Comisión promedio 17% migrando reservas a tu canal directo 24/7.</div>
+            </div>
+
+            <div class="calc-subgrid">
+              <div>
+                <strong id="calcMonthlySavings">$0/mes</strong>
+                <span>Ahorro mensual directo</span>
+              </div>
+              <div>
+                <strong id="calcHoursSaved">81 hs/mes</strong>
+                <span>Tiempo ahorrado en recepción</span>
+              </div>
+              <div>
+                <strong id="calcExtraBookings">+29 noches/mes</strong>
+                <span>Consultas nocturnas rescatadas</span>
+              </div>
+              <div>
+                <strong>USD 39/mes</strong>
+                <span>Inversión fija · 0% comisión</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section section-alt" id="precios">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Sin comisiones por reserva · En pesos al dólar oficial</div>
+          <h2>Planes transparentes para cada alojamiento.</h2>
+          <p>Probá ConserjerIA 5 días gratis con todos los módulos habilitados y presets precargados. Cancelás cuando querés.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <div>
+              <span class="tag tag-pine">Ideal hotel boutique o cabañas</span>
+              <h3 style="margin:12px 0 0;font-size:21px;">Plan Hotel</h3>
+              <div class="plan-price">USD 39 <small>/ mes</small></div>
+              <p class="plan-desc">Hasta 30 habitaciones o cabañas en una propiedad.</p>
+              <ul class="check-list">
+                <li>Bandeja omnicanal IA (Mail + WhatsApp + IG DM)</li>
+                <li>Rack visual de habitaciones + tarifas por temporada</li>
+                <li>Micro-web de reserva directa estilo boutique</li>
+                <li>Ciclo del huésped (pre-check-in y reseñas Google)</li>
+                <li>0% comisión sobre tus reservas</li>
+              </ul>
+            </div>
+            <a href="app.html" class="btn btn-outline" style="width:100%;">Empezar 5 días gratis</a>
+          </article>
+
+          <article class="plan-card featured">
+            <div>
+              <span class="tag tag-brass">Más elegido · Ahorrás USD 18</span>
+              <h3 style="margin:12px 0 0;font-size:21px;">Pack Trimestral</h3>
+              <div class="plan-price">USD 99 <small>/ 3 meses</small></div>
+              <p class="plan-desc">Equivale a <strong>USD 33/mes</strong> · Todo incluido sin sorpresas.</p>
+              <ul class="check-list">
+                <li>Todo lo del Plan Hotel sin límites de consultas</li>
+                <li>Configuración guiada de tu Base de Conocimiento</li>
+                <li>Plantillas de presupuestos Email + Vouchers PDF</li>
+                <li>Onboarding prioritario con LABStudioPna</li>
+                <li>Pago en pesos vía Mercado Pago al oficial</li>
+              </ul>
+            </div>
+            <a href="app.html" class="btn btn-brass" style="width:100%;">Probar 5 días gratis →</a>
+          </article>
+
+          <article class="plan-card">
+            <div>
+              <span class="tag tag-mail">Grupos &amp; Multi-Propiedad</span>
+              <h3 style="margin:12px 0 0;font-size:21px;">Cadena / Complejos</h3>
+              <div class="plan-price">USD 79 <small>/ mes</small></div>
+              <p class="plan-desc">Hasta 5 hoteles, aparts o complejos de cabañas.</p>
+              <ul class="check-list">
+                <li>Gestión centralizada multi-propiedad</li>
+                <li>Recepción unificada con derivación por sucursal</li>
+                <li>Reportes comparativos de ocupación y RevPAR</li>
+                <li>Conexión n8n / PMS / Channel Manager a medida</li>
+                <li>Soporte técnico dedicado para tu equipo</li>
+              </ul>
+            </div>
+            <a href="app.html" class="btn btn-outline" style="width:100%;">Solicitar demo multi-hotel</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="margin-bottom:12px;">
+            <img src="icon.svg" alt="ConserjerIA" />
+            <span>Conserjer<em>IA</em></span>
+          </div>
+          <p style="font-size:14px;color:var(--text-on-ink-muted);max-width:320px;margin:0;">
+            Recepción IA omnicanal y motor de reservas directas desarrollado por <strong>LABStudioPna</strong> (Paraná, Entre Ríos, Argentina).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Producto</h4>
+          <a href="app.html">App Recepción IA</a>
+          <a href="hotel-demo.html">Micro-Web Hotel Demo</a>
+          <a href="guia-completa.html">Guía completa</a>
+          <a href="#precios">Planes y precios</a>
+        </div>
+        <div class="footer-col">
+          <h4>Ecosistema LABStudio</h4>
+          <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">Portal LABStudioPna</a>
+          <a href="https://labstudiopna.github.io/ComercioIA/" target="_blank" rel="noopener">ComercioIA</a>
+          <a href="https://labstudiopna.github.io/CampoIA/" target="_blank" rel="noopener">CampoIA</a>
+          <a href="https://labstudiopna.github.io/ConstructorIA/" target="_blank" rel="noopener">ConstructorIA</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Contacto</h4>
+          <a href="terminos.html">Términos y privacidad</a>
+          <a href="mailto:labstudiopna@gmail.com">labstudiopna@gmail.com</a>
+          <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">Paraná · Entre Ríos</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ConserjerIA · Un SaaS de LABStudioPna.</span>
+        <span>PWA Offline-First · 0% comisiones por reserva.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="hotel-presets.js"></script>
+  <script src="concierge-ai.js"></script>
+  <script src="landing.js"></script>
+  <script src="bot-widget.js" defer></script>
+</body>
+</html>
