@@ -1,8 +1,7 @@
 {
-  "id": "/ConserjerIA/",
-  "name": "ConserjerIA — Recepción IA Omnicanal y Reservas Directas para Hoteles",
+  "name": "ConserjerIA — Recepción IA Omnicanal y Reservas Directas",
   "short_name": "ConserjerIA",
-  "description": "Plataforma SaaS PWA de conserjería IA para hoteles y cabañas: responde Email, WhatsApp e Instagram DM 24/7, gestiona rack de habitaciones y cierra reservas directas sin comisiones.",
+  "description": "Recepción hotelera IA 24/7 (Mail, WhatsApp e Instagram), rack de habitaciones y reservas directas sin comisiones.",
   "start_url": "./app.html?source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -10,32 +9,23 @@
   "background_color": "#131C24",
   "theme_color": "#131C24",
   "lang": "es-AR",
-  "categories": ["business", "hospitality", "productivity"],
-  "prefer_related_applications": false,
+  "categories": [
+    "business",
+    "hospitality",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
@@ -43,19 +33,23 @@
       "name": "Abrir Recepción IA",
       "short_name": "Recepción",
       "url": "./app.html?source=pwa",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Micro-Web Hotel Demo",
-      "short_name": "Micro-Web",
-      "url": "./hotel-demo.html",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Guía Completa",
       "short_name": "Guía",
       "url": "./guia-completa.html",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
