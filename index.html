@@ -41,8 +41,19 @@
   }
   </script>
   <script src="tracker.js" defer></script>
+  <!-- PWA Early Bootstrap (iOS / iPadOS / Android / PC) -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ConserjerIA" />
   <script>
     (function () {
+      window.__labDeferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__labDeferredPrompt = e;
+        window.dispatchEvent(new CustomEvent('lab-pwa-ready'));
+      });
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
       }
@@ -100,6 +111,7 @@
     <a href="#ahorro">Calculadora ahorro Booking</a>
     <a href="#precios">Precios USD / ARS</a>
     <a href="guia-completa.html">Guía completa</a>
+    <button type="button" class="btn btn-outline" data-install-pwa style="width:100%;">📲 Instalar App (Celular / Tablet / PC)</button>
     <a href="app.html" class="btn btn-primary">Abrir Recepción IA gratis →</a>
   </div>
 
@@ -115,7 +127,8 @@
           </p>
           <div class="hero-actions">
             <a href="app.html" class="btn btn-primary btn-lg">Abrir Recepción IA gratis →</a>
-            <a href="hotel-demo.html" class="btn btn-outline btn-lg">Ver micro-web LABS Hotel</a>
+            <button type="button" id="landingInstallPwaBtn" class="btn btn-brass btn-lg" data-install-pwa>📲 Instalar App</button>
+            <a href="hotel-demo.html" class="btn btn-outline btn-lg">Ver micro-web LABS</a>
           </div>
           <div class="hero-proof">
             <div>
@@ -437,6 +450,7 @@
         <div class="footer-col">
           <h4>Producto</h4>
           <a href="app.html">App Recepción IA</a>
+          <a href="#" data-install-pwa>📲 Instalar App (PWA)</a>
           <a href="hotel-demo.html">Micro-Web Hotel Demo</a>
           <a href="guia-completa.html">Guía completa</a>
           <a href="#precios">Planes y precios</a>
@@ -465,6 +479,7 @@
   <script src="hotel-presets.js"></script>
   <script src="concierge-ai.js"></script>
   <script src="landing.js"></script>
+  <script src="pwa-install.js" defer></script>
   <script src="bot-widget.js" defer></script>
 </body>
 </html>
