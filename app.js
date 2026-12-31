@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  const STATE_KEY = 'conserjeria_state_v1';
+  const STATE_KEY = 'conserjeria_state_v2';
   const THEME_KEY = 'conserjeria_theme_v1';
   const AI = window.CONSERJERIA_AI;
 

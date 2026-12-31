@@ -1,6 +1,6 @@
 /* ==========================================================================
    ConserjerIA — Hotel Presets, Seed Rack, Omnichannel Inbox & Lifecycle Flows
-   Inspirado en hoteles boutique termales (estilo Vento Hotel · María Grande)
+   Preset demo: LABS Boutique Termal (Hotel Boutique Termal · Entre Ríos)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -15,25 +15,25 @@
   const HOTEL_PRESETS = {
     boutique_termal: {
       id: 'boutique_termal',
-      label: 'Hotel Boutique Termal (Estilo Vento · María Grande)',
+      label: 'LABS Boutique Termal (Hotel Demo)',
       hotel: {
-        name: 'Vento Boutique Termal',
+        name: 'LABS Boutique Termal',
         tagline: 'Relax · Naturaleza · Confort',
         city: 'María Grande, Entre Ríos',
-        address: 'Av. Argentina 1855, María Grande (CP 3133)',
-        phone: '+54 9 343 500-7531',
-        whatsapp: '5493435007531',
-        instagram: '@vento.hotel.demo',
-        email: 'reservas@hotelvento-demo.com.ar',
-        googleReviewUrl: 'https://g.page/r/hotel-demo-review',
+        address: 'Av. Termal 1200, María Grande (CP 3133)',
+        phone: '+54 9 342 538-7578',
+        whatsapp: '5493425387578',
+        instagram: '@labs.hotel.demo',
+        email: 'reservas@labshotel-demo.com.ar',
+        googleReviewUrl: 'https://g.page/r/labs-hotel-demo-review',
         checkIn: '14:00',
         checkOut: '10:30',
         directDiscountPct: 15,
         otaCommissionPct: 17,
         depositPct: 30,
-        aliasCbu: 'VENTO.HOTEL.ER',
-        mpLinkBase: 'https://mpago.la/sena-hotel-demo',
-        wifiName: 'Vento_Huespedes_5G',
+        aliasCbu: 'LABS.HOTEL.ER',
+        mpLinkBase: 'https://mpago.la/sena-labs-hotel-demo',
+        wifiName: 'LABS_Huespedes_5G',
         wifiPass: 'RelaxTermas2026',
         breakfastInfo: 'Desayuno artesanal opcional servido en habitación o galería de 07:30 a 10:30 (infusiones, café Nespresso, panificados caseros y frutas de estación).',
         parkingInfo: 'Estacionamiento privado cubierto y sin cargo (sujeto a orden de llegada).',
@@ -210,7 +210,7 @@
           detected: { adults: 2, children: 0, nights: 2, typeId: 'king', checkIn: isoDayOffset(2), checkOut: isoDayOffset(4) },
           messages: [
             { from: 'guest', time: '22:14', text: 'Hola! Buenas noches, tienen disponibilidad para 2 personas entrando pasado mañana por 2 noches? Queremos ir a las termas de María Grande. Cuánto sale y cómo se reserva?' },
-            { from: 'ai', time: '22:14', text: '¡Buenas noches, Valeria! Qué lindo plan de termas. Tenemos disponibilidad en nuestra **Habitación KING** (45 m², Sommier King, balcón, Nespresso y cochera privada sin cargo) para 2 noches.\n\n• **Tarifa directa:** $180.000/noche → **Total 2 noches: $360.000** (te ahorrás $70.000 frente a Booking).\n• Incluye piscina/solárium y late check-out sujeto a disponibilidad.\n• Estamos a solo 5 minutos de las Termas.\n\nPara confirmar se seña el 30% ($108.000) por Alias `VENTO.HOTEL.ER` o Mercado Pago. ¿Te bloqueo la habitación ahora?' }
+            { from: 'ai', time: '22:14', text: '¡Buenas noches, Valeria! Qué lindo plan de termas. Tenemos disponibilidad en nuestra **Habitación KING** (45 m², Sommier King, balcón, Nespresso y cochera privada sin cargo) para 2 noches.\n\n• **Tarifa directa:** $180.000/noche → **Total 2 noches: $360.000** (te ahorrás $70.000 frente a Booking).\n• Incluye piscina/solárium y late check-out sujeto a disponibilidad.\n• Estamos a solo 5 minutos de las Termas.\n\nPara confirmar se seña el 30% ($108.000) por Alias `LABS.HOTEL.ER` o Mercado Pago. ¿Te bloqueo la habitación ahora?' }
           ]
         },
         {
@@ -227,7 +227,7 @@
           detected: { adults: 2, children: 2, nights: 3, typeId: 'queen', checkIn: isoDayOffset(3), checkOut: isoDayOffset(6) },
           messages: [
             { from: 'guest', time: '21:58', text: 'Estimados,\nLes escribo para consultar disponibilidad para 2 adultos y 2 niños (6 y 9 años) por 3 noches a partir de dentro de 3 días. Quisiéramos saber si cuentan con estacionamiento privado, pileta y factura A.\nMuchas gracias, Ricardo Torres.' },
-            { from: 'ai', time: '21:58', text: 'Asunto: Re: Consulta disponibilidad y tarifa familiar — Vento Boutique Termal\n\nEstimado Ricardo,\nMuchas gracias por contactarnos. Nos encantará recibirlos junto a su familia en María Grande.\n\nTenemos disponibilidad en **Habitación QUEEN Doble** (45 m², dos sommiers Queen Size, balcón, cafetera Nespresso, frigobar y Wi-Fi):\n• **Tarifa directa:** $220.000/noche × 3 noches = **$660.000** (seña 30%: $198.000).\n• **Servicios incluidos:** Estacionamiento privado gratuito, piscina con solárium y sector de juegos infantiles.\n• **Facturación:** Emitimos Factura A o B al check-in.\n\nRespondiendo este mail con sus datos de DNI bloqueamos la reserva al instante.\nSaludos cordiales,\nConserjerIA · Recepción Vento Boutique Termal' }
+            { from: 'ai', time: '21:58', text: 'Asunto: Re: Consulta disponibilidad y tarifa familiar — LABS Boutique Termal\n\nEstimado Ricardo,\nMuchas gracias por contactarnos. Nos encantará recibirlos junto a su familia en María Grande.\n\nTenemos disponibilidad en **Habitación QUEEN Doble** (45 m², dos sommiers Queen Size, balcón, cafetera Nespresso, frigobar y Wi-Fi):\n• **Tarifa directa:** $220.000/noche × 3 noches = **$660.000** (seña 30%: $198.000).\n• **Servicios incluidos:** Estacionamiento privado gratuito, piscina con solárium y sector de juegos infantiles.\n• **Facturación:** Emitimos Factura A o B al check-in.\n\nRespondiendo este mail con sus datos de DNI bloqueamos la reserva al instante.\nSaludos cordiales,\nConserjerIA · Recepción LABS Boutique Termal' }
           ]
         },
         {

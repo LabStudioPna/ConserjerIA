@@ -169,7 +169,7 @@
       const waText = encodeURIComponent(`Hola LABStudio! Quiero activar ConserjerIA (${planKey}) para mi hotel.`);
       setMsg('labPayMsg', 'Activación directa por WhatsApp de LABStudio habilitada — abriendo asesor...');
       setTimeout(() => {
-        window.open(`https://wa.me/5493435007531?text=${waText}`, '_blank', 'noopener');
+        window.open(`https://wa.me/5493425387578?text=${waText}`, '_blank', 'noopener');
       }, 650);
     }
   }
@@ -178,7 +178,7 @@
     ensureUI();
     let s = readSession();
     if (!s) {
-      s = { email: 'demo@hotelvento.com.ar', nombre: 'Demo 5 días', plan: 'trial', startedAt: Date.now() };
+      s = { email: 'demo@labshotel.com.ar', nombre: 'Demo 5 días', plan: 'trial', startedAt: Date.now() };
       saveSession(s);
     }
     const bar = document.getElementById('labTrialBar');

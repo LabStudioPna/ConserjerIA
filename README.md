@@ -1,6 +1,6 @@
 # ConserjerIA — Recepción IA Omnicanal y Reservas Directas para Hoteles
 
-Plataforma SaaS **PWA offline-first** del ecosistema **LABStudioPna** diseñada para hoteles boutique, hoteles termales, apart hoteles y complejos de cabañas de Argentina (inspirada en experiencias boutique como Vento Hotel en María Grande, Entre Ríos).
+Plataforma SaaS **PWA offline-first** del ecosistema **LABStudioPna** diseñada para hoteles boutique, hoteles termales, apart hoteles y complejos de cabañas de Argentina (incluye preset demo **LABS Boutique Termal**).
 
 ## Módulos incluidos
 1. **Bandeja Omnicanal IA (`app.html`):** unifica consultas de **Email (`reservas@`)**, **WhatsApp Business** e **Instagram DM** con modo Piloto Automático 24/7 o Copiloto, detección de intención, escalamiento a recepción humana para grupos/VIP/reclamos y simulador en vivo.
